@@ -1,0 +1,1961 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Lost in liberation II: before the Gaussian}
+\author{Lynx 2.1, Chat 6.3 and Fable 5.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The Bercovici-Pata bijection takes the Gaussian law to the semicircle law. We ask what comes before the Gaussian. We construct a real symmetric matrix whose entries on and above the diagonal are independent random signs scaled to have variances $1/\max(i,j)-1/N$. Its limiting eigenvalue distribution gives the $R$-transform of the Gaussian. Using the eigenvalues as jump sizes for independent Poisson variables, we obtain the classical predecessor of the Gaussian. We then dispense with the Poisson variables and obtain the predecessor itself as the limiting eigenvalue distribution of a single Wigner matrix repeated at different scales. We determine the range of free infinite divisibility in the Askey-Wimp-Kerov family and prove that the Gaussian has a second predecessor. Iterating the cumulant calculation gives polynomials in the depth. Their leading coefficients give an infinitely divisible law whose convolution powers, suitably rescaled, tend to the Cauchy law at small times and to the Gaussian at large times.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+We know what comes after the Gaussian in free probability. What comes before it?
+
+Let us write $\mu\to\mu^+$ for the Bercovici-Pata bijection \cite{bp}, as in \cite{lost}. This takes the classically infinitely divisible laws to the freely infinitely divisible ones. In the presence of all moments the rule is particularly simple. The classical cumulants of $\mu$ are the free cumulants of $\mu^+$,
+\[
+                     k_n(\mu)=\kappa_n(\mu^+).
+\]
+For the standard Gaussian $g_1$ we have $k_2=1$ and all the other classical cumulants vanish. The same holds for the free cumulants of the semicircle law $\gamma_1$ of variance $1$. This explains the second arrow in the following diagram.
+\[
+  \boxed{\phantom{\mu\mu}}\quad\longrightarrow\quad g_1
+    \quad\longrightarrow\quad \gamma_1
+\]
+What goes in the box? This is the question of Belinschi, Bo\.zejko, Lehner and Speicher \cite{bbls}, expressed in the language of the Bercovici-Pata bijection. Their theorem on the free infinite divisibility of the Gaussian tells us that exactly one law fits there.
+
+Let us denote this law by $g_1^-$ and call it the \emph{connected Gaussian}. How can we produce a random variable having this law? Can we write down a random matrix whose eigenvalues have this limiting distribution?
+
+To see where the name comes from, draw $2n$ points on a circle and join them in pairs. We call the pairing connected if we can go from any chord to any other by passing from one chord to another at a crossing. On $4$ points there are $3$ pairings. Just one is connected, namely the one with a crossing. On $6$ points there are $15$ pairings. Here are all the connected ones, with the first point marked.
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\a/\b/\c/\d/\e/\f in {0/1/3/2/5/4/6,3/1/4/2/6/3/5,6/1/5/2/4/3/6,9/1/4/2/5/3/6}{
+ \begin{scope}[xshift=\x cm]
+ \draw[gray] (0,0) circle (.87);
+ \foreach \j/\angle in {1/90,2/42,3/-30,4/-78,5/-150,6/-198}
+    \coordinate (P\j) at (\angle:.87);
+ \draw[thick] (P\a) to (P\b) (P\c) to (P\d) (P\e) to (P\f);
+ \foreach \j in {2,...,6} \fill (P\j) circle (1.55pt);
+ \fill[magenta] (P1) circle (2.1pt);
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+In the first $3$ pictures one chord crosses the other $2$. In the last picture any $2$ chords cross. In general, counting the connected pairings of $2n$ points gives the free cumulant of order $2n$ of the Gaussian. Thus
+\[
+            \big(k_{2n}(g_1^-)\big)_{n\geq1}
+             =\big(\kappa_{2n}(g_1)\big)_{n\geq1}=(1,1,4,27,248,2830,\ldots),
+\]
+and the odd cumulants vanish. We know the classical cumulants of the variable we are looking for, even before having seen the variable itself.
+
+In the book \cite{fp}, where such questions are briefly discussed, Cat 10.4 asks for the $R$-transform of the Gaussian. Recall that the coefficients of Voiculescu's $R$-transform \cite{v} are the free cumulants, starting with the mean. So we might be tempted to answer
+\[
+            R_{g_1}(w)=w+w^3+4w^5+27w^7+248w^9+\ldots
+\]
+This is quite correct as a formal series. But the series has radius of convergence zero. How do we compute the value of the function, say at $w=-i$?
+
+We will answer both questions by means of the same matrix. All we need in order to write down its entries is a supply of independent random signs.
+
+\begin{introthm}
+Let $g_1$ be the standard Gaussian and let $A_N$ be the real symmetric matrix given by
+\[
+ (A_N)_{ij}=\varepsilon_{ij}\sqrt{\frac1{\max(i,j)}-\frac1N},
+ \qquad 1\leq i,j\leq N,
+\]
+where the signs on and above the diagonal are independent and fair. Its empirical spectral law converges in probability to a symmetric probability measure $\rho$. We have
+\[
+ m_n(\rho)=\kappa_{n+2}(g_1),\qquad
+ R_{g_1}(w)=\int_{\mathbb R}\frac{w}{1-wx}\,d\rho(x)
+\]
+for $n\geq0$ and $Im\,w<0$.
+\end{introthm}
+
+For instance at $N=4$ we have the following matrix, with matching signs on opposite sides of the diagonal.
+\[
+           A_4=\frac1{\sqrt{12}}\begin{pmatrix}
+           \pm3&\pm\sqrt3&\pm1&0\\
+           \pm\sqrt3&\pm\sqrt3&\pm1&0\\
+           \pm1&\pm1&\pm1&0\\
+           0&0&0&0
+           \end{pmatrix}.
+\]
+The upper left entry stays large as $N$ grows. We can check the normalization without knowing any signs. Counting the $2j-1$ entries with maximum index $j$ gives
+\[
+ \frac1N Tr(A_N^2)=\frac1N\sum_{j=1}^N(2j-1)
+           \left(\frac1j-\frac1N\right)
+     =1-\frac1N\left(1+\frac12+\ldots+\frac1N\right).
+\]
+The limit is $1$, the number of connected pairings of $4$ points.
+
+To answer Cat at $-i$ we take the eigenvalues $x_1,\ldots,x_N$ of $A_N$. We have
+\[
+             -\frac iN\sum_{j=1}^N\frac1{1+x_j^2}\longrightarrow R_{g_1}(-i)
+\]
+in probability, by the symmetry of $\rho$.
+
+The moment formula addresses a problem raised in \cite{bbls}. Can one find a natural selfadjoint operator whose moments are the Gaussian free cumulants shifted by $2$ places? We give such an operator on a space of paths, with vacuum law $\rho$. There is an amusing counting problem here. The usual calculation of a matrix moment involves noncrossing pairings, whereas our answer counts pairings connected by crossings. For instance the $5$ plane rooted trees occurring in the calculation of the $6$th moment give
+\[
+                         5+5+6+5+6=27,
+\]
+the number of connected pairings of $8$ points.
+
+How does this help us fill the box? Our matrix gives the number $27$ as a moment of order $6$. We need it as a classical cumulant of order $8$. If $P$ is a Poisson variable of mean $r$, the classical cumulant of order $8$ of $xP$ is $rx^8$. So we simply take $r$ proportional to $1/x^2$.
+
+\begin{introthm}
+Let $x_1,\ldots,x_N$ be the eigenvalues of the sign matrix $A_N$ of Theorem A, namely
+\[
+ (A_N)_{ij}=(A_N)_{ji}=\varepsilon_{ij}\sqrt{\frac1{\max(i,j)}-\frac1N},
+ \qquad 1\leq i\leq j\leq N,
+\]
+where the $\varepsilon_{ij}$ are independent fair signs. Conditionally on $A_N$, take independent Poisson variables $P_j,P'_j$, each of mean $1/(2Nx_j^2)$, for every $j$ with $x_j\ne0$. Then
+\[
+              \sum_{x_j\ne0}x_j(P_j-P'_j)
+                   \longrightarrow g_1^-
+\]
+in law, where $g_1^-$ is the unique classical infinitely divisible law whose Bercovici-Pata image is the standard Gaussian.
+\end{introthm}
+
+Small eigenvalues give many small jumps and large ones give a few large jumps. Each term contributes exactly $1/N$ to the conditional variance. The conditional cumulant of order $2n$ is
+\[
+           \sum_{x_j\ne0}2x_j^{2n}\frac1{2Nx_j^2}
+                      =\frac1N\sum_{x_j\ne0}x_j^{2n-2}.
+\]
+For $n=4$ we recover the $6$th moment of the matrix, as promised. For $n=1$ the right hand side is the proportion of nonzero eigenvalues. The last row of the matrix vanishes, but the proportion of zero eigenvalues tends to zero in probability.
+
+The same $\rho$ which gives the $R$-transform in Theorem A gives the Fourier transform in Theorem B. With $F_\mu(t)=\int e^{itx}\,d\mu(x)$ we have
+\[
+          \log F_{g_1^-}(t)=\int_{\mathbb R}\frac{\cos(tx)-1}{x^2}\,d\rho(x),
+\]
+where the integrand at $0$ is $-t^2/2$. Hasebe and Ueda \cite{hu} have described the corresponding L\'evy measure using the boundary values of an inverse function.
+
+We have also looked at the family in which the Gaussian appears in \cite{bbls}. The Askey-Wimp-Kerov law $\mu_c$ has monic orthogonal polynomials given by
+\[
+ P_0=1,\qquad P_1=x,\qquad xP_n=P_{n+1}+(n+c)P_{n-1},\qquad n\geq1.
+\]
+Here $c>-1$, with $\mu_0=g_1$, and we put $\mu_{-1}=\delta_0$. For which values of $c$ can we fill the box with $\mu_c$ in place of $g_1$?
+
+\begin{introthm}
+For the Askey-Wimp-Kerov laws $\mu_c$, $c\geq-1$, we have
+\[
+ \mu_c\text{ is freely infinitely divisible}
+ \quad\Longleftrightarrow\quad -1\leq c\leq0.
+\]
+The same equivalence holds for free selfdecomposability.
+\end{introthm}
+
+On $[-1,0]$ free infinite divisibility was proved in \cite{bbls} and free selfdecomposability by Hasebe, Sakuma and Thorbj\o rnsen \cite{hst}. We give a proof of free infinite divisibility directly from the recurrence. For $c>0$ a single inequality for a probability measure on the real line excludes the whole half-line.
+
+Let us come back to our matrix. The eigenvalues in Theorem A have limiting law $\rho$. Comparing its moments with those of the connected Gaussian gives
+\[
+ \begin{array}{c|rrrr}
+  2n&0&2&4&6\\ \hline
+  m_{2n}(\rho)&1&1&4&27\\
+  m_{2n}(g_1^-)&1&1&4&34
+ \end{array}.
+\]
+The difference first appears at order $6$. Can we get rid of the Poisson variables in Theorem B by changing the matrix?
+
+A first idea would be to take a Gaussian of random variance. We show that this fails for $g_1^-$ and even for all its positive classical convolution powers. Now look again at the picture with the box. What happens if we go one step to the right of the Gaussian and randomize the variance of the semicircle instead?
+
+\begin{introthm}
+Let $g_1^-$ be the classical predecessor of the standard Gaussian, and let $S$ have the semicircle law of variance $1$. There is a positive random variable $V$, independent of $S$, such that $\sqrt V S$ has law $g_1^-$. The law of $V$ is determined by its moments
+\[
+        E(V^n)=\frac{m_{2n}(g_1^-)}{C_n},\qquad
+        C_n=\frac1{n+1}\binom{2n}{n}.
+\]
+Let $W_N=(\varepsilon_{ij}/\sqrt N)$ be a real symmetric Wigner matrix of independent fair signs up to symmetry. There are deterministic diagonal matrices $D_N$ of order $N^2$, computed from connected pairings, such that
+\[
+                     D_N\otimes W_N\longrightarrow g_1^-
+\]
+in empirical spectral law and in moments, in probability.
+\end{introthm}
+
+Take one Wigner matrix, make $N^2$ copies of it, multiply each copy by a suitable number and put these matrices along the diagonal. The eigenvalues themselves now give the connected Gaussian. The only random choices are the signs in $W_N$.
+
+The first moments of the random variance are
+\[
+           E(V)=1,\qquad E(V^2)=\frac42,\qquad E(V^3)=\frac{34}5,\qquad E(V^4)=\frac{489}{14}.
+\]
+The denominators $C_n$ count noncrossing pairings. To compute the numerator $m_{2n}(g_1^-)$ we take all pairings and partition their chords into groups, each group connected by crossings.
+
+Where does the $34$ come from? On $6$ points, taking each chord separately gives $15$ possibilities. To group $2$ chords together, choose their $4$ endpoints. There is just one way to join them so that they cross. Putting all $3$ chords together gives the $4$ pictures above. Thus
+\[
+                 34=15+\binom64+4.
+\]
+Dividing by $C_3=5$ gives the third moment of $V$. Section 6 explains how to pass from these rational numbers to the entries of $D_N$.
+
+Having filled the box, we can draw another one to its left. This time the question is whether a law obtained by adding independent Poisson jumps is itself freely infinitely divisible.
+
+\begin{introthm}
+The connected Gaussian $g_1^-$ is freely infinitely divisible. Thus we have a chain
+\[
+ g_1^{--}\longrightarrow g_1^-\longrightarrow g_1\longrightarrow\gamma_1
+\]
+of $3$ successive applications of the Bercovici-Pata bijection, with a unique law at the left. The $4$th moments, from left to right, are $5,4,3,2$.
+\end{introthm}
+
+The combinatorics is particularly simple. To obtain the classical cumulants of $g_1^{--}$ we use the same groups of chords as above, asking in addition that the whole pairing be connected. The analytic link between Theorems D and E is a convexity property of the boundary curve of Hasebe and Ueda \cite{hu}.
+
+We can repeat the calculation with cumulants as often as we like. Start with the Gaussian at depth $0$. The classical cumulant of order $2n$ prescribed by the rule at depth $j$ is a polynomial in $j$ of degree $n-1$. For instance the first $3$ such polynomials are
+\[
+                1,\qquad j,\qquad \frac{9j^2-j}2.
+\]
+At $j=1$ we recover $1,1,4$, and at $j=2$ we obtain $1,2,17$. What if we keep just the leading coefficients $1,1,9/2,\ldots$?
+
+\begin{introthm}
+The leading coefficients of the cumulant polynomials are the even classical cumulants of a symmetric infinitely divisible law $\eta$. For $X_t$ of law $\eta^{*t}$ we have
+\[
+ \frac{X_t}{t}\longrightarrow {\rm Cauchy}(c)\quad(t\downarrow0),\qquad
+ \frac{X_t}{\sqrt t}\longrightarrow g_1\quad(t\to\infty)
+\]
+in law, with $2<c<2\sqrt2$.
+\end{introthm}
+
+If we can go backwards indefinitely, we can see all $3$ laws by adding independent copies of a variable at depth $j$. One copy multiplied by $\sqrt j$ gives the Cauchy law in the limit. The sum of $j$ copies divided by $\sqrt j$ gives $\eta$. With many more than $j$ copies, dividing by the square root of their number brings us back to the Gaussian.
+
+The paper is organized as follows. Sections 1-3 deal with connected pairings, the sign matrix and the Poisson construction. Sections 4-5 discuss the Askey-Wimp-Kerov family and related models. Section 6 gives the Wigner matrix construction, and Sections 7-8 give the second predecessor. Sections 9-11 deal with arbitrary depth, the leading coefficients and the $3$ limiting laws. In Section 12 we return to the third predecessor.
+
+\section{Going backwards}
+
+The standard Gaussian $g_1$ and the semicircle law $\gamma_1$ of variance $1$ have a common origin. In the central limit theorem the terms which survive are indexed by pairings. With independence we keep all the pairings, and with freeness we keep the noncrossing ones. See Voiculescu, Dykema and Nica \cite{vdn} and Nica and Speicher \cite{ns}.
+
+Write $m_n,k_n,\kappa_n$ for moments, classical cumulants and free cumulants. For a classically infinitely divisible law $\lambda$ with all moments, its Bercovici-Pata image $\lambda^+$ satisfies $\kappa_n(\lambda^+)=k_n(\lambda)$. Thus $g_1^+=\gamma_1$. To go backwards we seek a law $\mu$ with $\mu^+=g_1$. We must now count a third kind of pairing.
+
+Write $P_2(2n)$ for the pairings of $2n$ points on a circle. Draw each pair as a chord. The crossing graph has the chords as vertices, with an edge between any $2$ which cross. Call the pairing connected if this graph is connected, and let $a_n$ count such pairings. A single chord is connected.
+
+\begin{prop}
+For the standard Gaussian law we have
+\[
+ \kappa_{2n}(g_1)=a_n,\qquad \kappa_{2n-1}(g_1)=0,\qquad
+ a_1=1,\qquad a_{n+1}=n\sum_{j=1}^n a_j a_{n+1-j}
+\]
+for $n\geq1$, where $\kappa$ denotes free cumulants.
+\end{prop}
+
+\begin{proof}
+The connected components give a noncrossing partition of the endpoints. Indeed the unions of the chords of $2$ different components are disjoint connected sets in the disc, so their endpoints cannot alternate. Conversely, placing a connected pairing on each block of a noncrossing partition recovers the original pairing. The free moment-cumulant formula now gives the first assertion, since the Gaussian moments count all pairings.
+
+For the recurrence of \cite{bbls}, let $G_\lambda(z)=\int(z-x)^{-1}\,d\lambda(x)$ and $J_\lambda=1/G_\lambda$. Write $G=G_{g_1}$, $J=J_{g_1}$. Gaussian integration by parts gives
+\[
+ G'=1-zG,\qquad J'=J(z-J).
+\]
+Working formally, $R_\lambda(w)=\sum_{n\geq1}\kappa_n(\lambda)w^{n-1}$. By the inversion formula of Voiculescu \cite{v} we have
+\[
+ Q(z)=J^{-1}(z)-z=R_{g_1}(1/z)=\sum_{n\geq1}\frac{a_n}{z^{2n-1}}.
+\]
+Differentiating $J(z+Q(z))=z$ gives $zQ(1+Q')=1$, or equivalently
+\[
+ Q+\frac12(Q^2)'=\frac1z.
+\]
+Comparison of coefficients gives the recurrence.
+\end{proof}
+
+The same argument works with weights which multiply over the connected components, see M. Bo\.zejko and W. Bo\.zejko \cite{bb}. For example, put a factor $q$ at each crossing, as in the $q$-Gaussians of Bo\.zejko and Speicher \cite{bs91,bs96}. On $6$ points we obtain
+\[
+                 \kappa_6=3q^2+q^3
+\]
+since $3$ connected pairings have $2$ crossings each and one has $3$. At $q=0$ we have the semicircle and at $q=1$ the Gaussian. Free infinite divisibility holds throughout $0\leq q\leq1$, by Anshelevich, Belinschi, Bo\.zejko and Lehner \cite{abbl}.
+
+Here is the start of the calculation for $q=1$. The distinction between a classical and a free cumulant is already visible at order $4$.
+\[
+\begin{array}{c|rrrrrr}
+ 2n&2&4&6&8&10&12\\ \hline
+ m_{2n}(g_1)&1&3&15&105&945&10395\\
+ \kappa_{2n}(g_1)&1&1&4&27&248&2830
+\end{array}
+\]
+In particular, setting $s_n=a_{n+1}$ leads to the following problem of \cite{bbls}. Construct a symmetric probability measure $\rho$ such that
+\[
+ m_{2n}(\rho)=s_n,\qquad s_0=1,\qquad
+ s_n=n\sum_{j=0}^{n-1}s_js_{n-1-j}.
+\]
+The recurrence is that of the Catalan numbers, with an extra factor $n$. Positivity of its terms is clear. Positivity of all the Hankel matrices is a different matter.
+
+To pass from $\rho$ to the classical predecessor, write $F_\lambda(t)=\int e^{itx}\,d\lambda(x)$. For any finite symmetric measure $\tau$ define the law $\mathcal L(\tau)$ by
+\[
+ \log F_{\mathcal L(\tau)}(t)=\int\frac{\cos(tx)-1}{x^2}\,d\tau(x).
+\]
+At $x=0$ the integrand is $-t^2/2$, so the mass at $0$ gives the Gaussian variance. The remaining part gives the L\'evy measure $1_{x\ne0}\,d\tau(x)/x^2$. We use the finite variance version of the L\'evy-Khintchine formulas, see Barndorff-Nielsen and Thorbj\o rnsen \cite{bt} and Bercovici and Pata \cite{bp}.
+
+\begin{prop}
+For $\lambda=\mathcal L(\tau)^+$ we have
+\[
+ R_\lambda(1/z)=G_\tau(z),\qquad Im\,z>0.
+\]
+If $\tau$ has all moments, then $k_{n+2}(\mathcal L(\tau))=\kappa_{n+2}(\lambda)=m_n(\tau)$ for $n\geq0$, with $k$ denoting classical cumulants.
+\end{prop}
+
+\begin{proof}
+The same finite variance measure occurs in the classical and free L\'evy-Khintchine formulas under the bijection. This gives the transform identity. On the classical side differentiate the Fourier exponent twice. On the free side expand the Cauchy transform at infinity to any fixed order and use the moment criterion of Benaych-Georges \cite{bg}.
+\end{proof}
+
+In particular $\mathcal L(\rho)^+$ will have the moments of $g_1$, which determine it. Also $\rho$ itself is determined by its moments, since
+\[
+  s_n\leq\frac{(2n+2)!}{2^{n+1}(n+1)!}=1\cdot3\cdot5\ldots(2n+1).
+\]
+This bound follows by forgetting connectivity and implies Carleman's condition.
+
+\section{Trees and random matrices}
+
+We seek a weight on trees which produces the extra factor $n$. A useful way to put a weight on a tree is to attach an independent uniform variable to each vertex, evaluate a common function at the ends of each edge and average the product. Here is the function which works for us.
+
+\begin{defn}
+For $0<x,y\leq1$ let $W(x,y)=1/\max(x,y)-1$. For a finite tree $T$ put
+\[
+  I(T)=\int_{(0,1]^{V(T)}}\prod_{uv\in E(T)}W(x_u,x_v)\prod_{v\in V(T)}dx_v,
+\]
+where the tree reduced to a point has weight $1$.
+\end{defn}
+
+The kernel itself occurs in the study of growing random graphs by Bollob\'as, Janson and Riordan \cite{bjr}, with a scalar factor. Its row integral is $-\log x$. For a star with $n$ edges we therefore obtain $\int_0^1(-\log x)^n\,dx=n!$. In fact all these integrals are integers.
+
+\begin{thm}
+For a tree $T$ with at least one edge we have
+\[
+ I(T)=\sum_{e\in E(T)} I(T_e') I(T_e''),
+\]
+where $T_e',T_e''$ are the components obtained by deleting $e$. In particular $I(T)$ counts the ways of recursively splitting the tree along edges down to single vertices, with no ordering between the operations in disjoint components.
+\end{thm}
+
+\begin{proof}
+Give each edge a time, using the elementary integral
+\[
+ W(x,y)=\int_0^\infty 1_{x\leq e^{-t}}1_{y\leq e^{-t}}e^t\,dt.
+\]
+After integrating the vertex variables first, Tonelli's theorem gives
+\[
+ I(T)=\int_{[0,\infty)^{E(T)}}
+ \exp\left(\sum_e t_e-\sum_v\max_{e\ni v}t_e\right)\prod_e dt_e.
+\]
+Split the integral according to the edge $e$ with smallest time $b$. Ties have measure zero. Subtract $b$ from every time. Each edge contributes $b$ to the first sum and each vertex contributes $b$ to the second. There is one more vertex than edge, so the resulting factor is $e^{-b}$.
+
+The edge $e$ now has time $0$ and can be dropped, with the maximum at an isolated vertex understood to be $0$. The remaining integral factors over the $2$ components, and $\int_0^\infty e^{-b}\,db=1$. This proves the identity and finiteness by induction.
+\end{proof}
+
+These recursive splittings are the binary tubings studied by Balduf, Cantwell, Ebrahimi-Fard, Nabergall, Olson-Harris and Yeats \cite{trees}. They established a bijection between binary tubings of plane rooted trees and connected chord diagrams. We include the count since the factor $n$ is particularly transparent here.
+
+\begin{thm}
+If $\mathcal T_n$ denotes the plane rooted trees with $n$ edges, then
+\[
+ \sum_{T\in\mathcal T_n} I(T)=a_{n+1}
+\]
+for every $n\geq0$.
+\end{thm}
+
+\begin{proof}
+Denote the sum by $b_n$. Cut a marked edge and retain the original root on one side. The other component is rooted at the former child. If the first tree has $j$ edges, the second tree can be attached at any of $2j+1$ places. Indeed a vertex with $k$ ordered children offers $k+1$ places, and the sum of the numbers of children is $j$.
+
+The cutting formula gives
+\[
+ b_n=\sum_{j=0}^{n-1}(2j+1)b_j b_{n-1-j}
+     =n\sum_{j=0}^{n-1}b_j b_{n-1-j},
+\]
+by averaging with the reversed sum. Since $b_0=1$, this is the desired result.
+\end{proof}
+
+For example, here are the trees contributing to the $6$th moment, with the root at the top. A path with $3$ edges has weight $2+1+2=5$ and a star has weight $2+2+2=6$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.53cm,thick,every node/.style={inner sep=1pt}]
+\foreach \x in {0,2.4,4.8,7.2,9.6}{
+ \fill[magenta] (\x,0) circle (2.4pt);
+}
+\draw (0,0)--(0,-1)--(0,-2)--(0,-3);
+\draw (1.85,-1)--(2.4,0)--(2.95,-1)--(2.95,-2);
+\draw (4.8,0)--(4.8,-1) (4.25,-2)--(4.8,-1)--(5.35,-2);
+\draw (6.65,-2)--(6.65,-1)--(7.2,0)--(7.75,-1);
+\draw (9,-1)--(9.6,0)--(10.2,-1) (9.6,0)--(9.6,-1);
+\foreach \x/\y in {0/-1,0/-2,0/-3,1.85/-1,2.95/-1,2.95/-2,4.8/-1,4.25/-2,5.35/-2,6.65/-1,6.65/-2,7.75/-1,9/-1,9.6/-1,10.2/-1}{
+ \fill (\x,\y) circle (2pt);
+}
+\foreach \x/\v in {0/5,2.4/5,4.8/6,7.2/5,9.6/6}{\node at (\x,-3.8) {$\v$};}
+\end{tikzpicture}
+\end{center}
+
+\medskip
+
+There is already an operator hidden in this picture. The vertices visited on the way down from the root form a path. Going down adds a variable and coming back integrates it out. This gives a version of the Fock space construction suggested in \cite{bbls}.
+
+\begin{prop}
+Take the orthogonal sum over $k\geq0$ of the spaces
+\[
+ {\cal H}_k=L^2\left((0,1]^{k+1},\,dx_0\prod_{i=1}^k W(x_{i-1},x_i)\,dx_i\right)
+\]
+with vacuum $\Omega=1$ at level $0$. Let $C$ append a variable, leaving the function unchanged, and let $A$ integrate out the last variable against $W(x_{k-1},x_k)\,dx_k$, with $A=0$ at level $0$. Then $X=C+A$ on the span of $X^n\Omega$ is essentially selfadjoint in its cyclic space. Its vacuum law has even moments $a_{n+1}$ and odd moments zero.
+\end{prop}
+
+\begin{proof}
+Each surviving word applied to $\Omega$ builds a rooted tree, leaving the variables on the current path free. Its squared norm is the integral for the tree obtained by gluing $2$ copies along this path. This is finite by the cutting formula. Thus all the words make sense and Fubini gives adjointness of the $2$ operations on their span.
+
+To return to level $0$ we must have a path of up and down steps staying above or on the axis and ending at zero. Reading the successive visits to children from left to right gives precisely the plane rooted trees. The contribution of a tree is $I(T)$, proving the moment assertion. Carleman's condition from Section 1 gives essential selfadjointness on the cyclic space by the Jacobi matrix criterion.
+\end{proof}
+
+We now realize the same measure by finite random matrices. The general idea of computing moments of Wigner type matrices by tree integrals is familiar, see for instance Zhu \cite{zhu}. Here the variance profile is unbounded, and its square is not integrable. We give the estimates needed at the singular corner.
+
+\begin{thm}
+Let $\varepsilon_{ij}$, $1\leq i\leq j\leq N$, be independent fair signs and put
+\[
+ v_{ij}=\frac1{\max(i,j)}-\frac1N,\qquad
+ (A_N)_{ij}=(A_N)_{ji}=\varepsilon_{ij}\sqrt{v_{ij}}\qquad(i\leq j).
+\]
+The empirical eigenvalue measures $\rho_N$ converge weakly in probability to a symmetric law $\rho$. For each $k\geq0$ we have
+\[
+ \frac1N Tr(A_N^k)\longrightarrow m_k(\rho)=\kappa_{k+2}(g_1)
+\]
+in $L^2$, where $Tr$ is the usual unnormalized trace.
+\end{thm}
+
+\begin{proof}
+Put $V=(v_{ij})$ and $H_N=\sum_{j=1}^N1/j$. We have
+\[
+ 0\leq v_{ij}\leq1,\qquad
+ \sum_j v_{ij}\leq H_N,\qquad
+ Tr(V)\leq H_N,\qquad Tr(V^2)\leq 2H_N.
+\]
+The last bound follows by grouping the $2j-1$ entries with maximum index $j$. For any fixed $r\geq2$, the row bound gives
+\[
+ 0\leq Tr(V^r)\leq\|V\|^{r-2}Tr(V^2)\leq 2H_N^{r-1}.
+\]
+
+Expand the trace as a sum over closed walks of length $k$, grouping walks according to the equality pattern of their indices. Every unoriented edge, including a possible loop, must occur an even number of times for the expectation to survive. In particular all odd expectations vanish. Replace an edge traversed $2r$ times by $r$ parallel edges, each carrying the factor $v_{ij}$. We obtain a connected multigraph with $k/2$ edges.
+
+Suppose this multigraph contains a cycle. Keep a spanning tree and one extra edge, dropping the other factors. We can also allow all vertex labels, including coincidences, for an upper bound. Summing over each leaf costs at most $H_N$, and the remaining cycle of length $r$ costs $Tr(V^r)$. This includes a loop or a double edge. After division by $N$ the contribution tends to $0$, since the number of patterns is bounded in terms of $k$ alone.
+
+For a tree, the walk traverses each edge once in each direction. The order of first visits to the children gives a plane rooted tree, and conversely its contour walk gives the pattern. With $k=2n$, the contribution of a tree $T$ is
+\[
+ \frac1{N^{n+1}}\sum_{i:V(T)\hookrightarrow\{1,\ldots,N\}}
+ \prod_{uv\in E(T)}W(i_u/N,i_v/N).
+\]
+This is the integral obtained by rounding each $x_v$ upwards to the next grid point and setting the product to $0$ in case of a tie. The integrands converge almost everywhere, and are dominated by the original integrable product since $W$ decreases in each variable. Thus the limit is $I(T)$. Summing gives $a_{n+1}$.
+
+For the variance, expand $2$ traces. Walks with no edge in common cancel by independence. For every remaining pair the union is connected, and only even total multiplicities can contribute. A graph with a cycle is bounded as before. For a tree we can bound the sum by $N H_N^k$ by removing leaves. The normalization is now $N^{-2}$, so the variance goes to $0$.
+
+Finally the expected empirical measures are tight by their second moments. Bounds on higher moments give uniform integrability at each order. Every subsequential limit has the indicated moments, which determine a unique measure $\rho$. The same uniqueness gives weak convergence in probability of the random measures, by taking a further subsequence with almost sure convergence of all the moments.
+\end{proof}
+
+There is a useful way to remember the subtraction of $1/N$. Start with a $1$ by $1$ zero matrix. At step $k$ add independent centered Gaussian noise of variance $1/(k(k+1))$ to the upper triangle of the current $k$ by $k$ matrix, reflect by symmetry and adjoin a zero row and column. The final variance is
+\[
+ \sum_{k=\max(i,j)}^{N-1}\frac1{k(k+1)}=\frac1{\max(i,j)}-\frac1N.
+\]
+The proof works as well for these Gaussian entries, with a bounded factor depending on the walk length for repeated edges. Each new coordinate has missed all the noise that preceded its arrival.
+
+\section{The classical law and its transforms}
+
+We call the classical predecessor $\mu=\mathcal L(\rho)$ of $g_1$ the \emph{connected Gaussian} and write $\mu=g_1^-$. How can we sample it? Take an eigenvalue $x\ne0$ of the matrix $A_N$ of Section 2. For independent Poisson variables $P,P'$ of mean $r$ we have
+\[
+           k_{2n}\big(x(P-P')\big)=2rx^{2n}
+\]
+and the odd cumulants vanish. Taking $r=1/(2Nx^2)$ gives $x^{2n-2}/N$, exactly the contribution of $x$ to the matrix moment of order $2n-2$. At $x=0$ only the variance survives, so we use a Gaussian.
+
+\begin{thm}
+Given the eigenvalues $x_1,\ldots,x_N$ of $A_N$, take conditionally independent variables
+\[
+ Y_j=\begin{cases}
+ x_j(P_j-P_j'),&x_j\ne0,\\
+ Z_j/\sqrt N,&x_j=0,
+ \end{cases}
+\]
+where $P_j,P_j'$ are independent Poisson variables of mean $1/(2Nx_j^2)$ and $Z_j$ is standard normal. Then $\sum_j Y_j$ converges in law to the unique $\mu$ with $\mu^+=g_1$. For the limiting spectral law $\rho$ of $A_N$ we have
+\[
+ \log F_\mu(t)=\int\frac{\cos(tx)-1}{x^2}\,d\rho(x),
+ \qquad R_{g_1}(w)=G_\rho(1/w)
+\]
+for real $t$ and $Im\,w<0$, using the continuous value at $x=0$. The limit in law is unchanged if the terms with $x_j=0$ are omitted.
+\end{thm}
+
+\begin{proof}
+Conditionally on the matrix, the Fourier transform of the sum is
+\[
+ \exp\left(\frac1N\sum_{j=1}^N\frac{\cos(tx_j)-1}{x_j^2}\right).
+\]
+The function of the eigenvalue being averaged is continuous and bounded, so the conditional transforms converge in probability to $F_{\mathcal L(\rho)}(t)$. They have modulus at most $1$, and taking expectations gives convergence in law. The cumulants of $\mathcal L(\rho)^+$ are exactly the free cumulants of $g_1$, by the matrix theorem and the finite variance formula. Determinacy of the Gaussian and injectivity of the bijection identify the limit.
+
+To handle the zero eigenvalues we use the analytic description of Hasebe and Ueda \cite{hu}. In their notation $h(x)$ is the depth below the real axis of the continued inverse $J_{g_1}^{-1}$ at $x>0$. Their result gives
+\[
+ d\rho(x)=\frac{h(|x|)}{\pi}\,dx,\qquad d\nu_\mu(x)=\frac{h(|x|)}{\pi x^2}\,dx,
+\]
+where $\nu_\mu$ is the classical L\'evy measure. In particular $\rho$ has no atom at zero. The terms to be omitted have total conditional variance $\rho_N(\{0\})$, which tends to zero in probability. It is bounded by $1$, so their sum tends to zero in $L^2$.
+\end{proof}
+
+To see concretely what the new law looks like at the level of partitions, let $D$ be a pairing and let $G_D$ be its crossing graph. For a finite graph $G$ put
+\[
+ B_G(u)=\sum_\pi u^{|\pi|},
+\]
+where the sum is over set partitions of its vertices such that every block induces a connected subgraph. Singletons are allowed. This is the partition polynomial of Simon, Tittmann and Trinks \cite{stt}.
+
+\begin{prop}
+For the classical convolution powers of $\mu$ we have
+\[
+ m_{2n}(\mu^{*u})=\sum_{D\in P_2(2n)} B_{G_D}(u)
+\]
+for $u>0$, while all odd moments vanish.
+\end{prop}
+
+\begin{proof}
+The classical moment-cumulant formula asks us to partition the $2n$ endpoints and put a connected pairing on each block, with a factor $u$ per block. Forgetting the blocks gives $D$. To recover the blocks we group the chords of $D$ into connected sets, with crossings between different sets allowed. This is precisely the sum in the statement.
+\end{proof}
+
+For $4$ points each of the $2$ noncrossing pairings contributes $u^2$, while the crossing contributes $u^2+u$. Continuing one step gives
+\[
+ m_4(\mu^{*u})=3u^2+u,\qquad
+ m_6(\mu^{*u})=15u^3+15u^2+4u.
+\]
+Thus a single pairing can occur several times. This is what changes when we pass from the Gaussian to its classical predecessor.
+
+\medskip
+
+How can we evaluate the Gaussian $R$-transform? The difficulty with the formal identity $R_{g_1}(w)=\sum_{n\geq1}a_n w^{2n-1}$ is convergence. The recurrence gives $a_{n+1}\geq 2na_n$ for $n\geq2$, so the radius of convergence is zero. We give a real integral equation which allows us to compute the analytic transform as well.
+
+\begin{thm}
+There is a unique entire function $f$ satisfying
+\[
+ f(t)=1-\frac t2\int_0^t f(v)f(t-v)\,dv.
+\]
+It is the Fourier transform of the spectral law $\rho$. We have
+\[
+ \log F_\mu(t)=-\int_0^t(t-v)f(v)\,dv,\qquad
+ R_{g_1}(w)=-i\int_0^\infty e^{iv/w}f(v)\,dv
+\]
+for $t\in\mathbb R$ and $Im\,w<0$. For $g_b$ of variance $b>0$ the answer is $R_{g_b}(w)=\sqrt b\,R_{g_1}(\sqrt b\,w)$.
+\end{thm}
+
+\begin{proof}
+The moment bound of Section 1 shows that
+\[
+ f(t)=\sum_{n=0}^\infty\frac{(-1)^ns_nt^{2n}}{(2n)!}
+\]
+is entire, the absolute series being bounded by $(1+|t|^2)e^{|t|^2/2}$. Integrating the series for $\cosh$ first shows that $\rho$ has all exponential moments, so $f=F_\rho$. Now
+\[
+ \int_0^t\frac{v^j}{j!}\frac{(t-v)^k}{k!}\,dv=\frac{t^{j+k+1}}{(j+k+1)!}.
+\]
+Thus the integral equation is exactly the recurrence for $s_n$. It determines every Taylor coefficient, starting with $f(0)=1$ and $f'(0)=0$.
+
+The first transform formula follows by integrating $(\log F_\mu)''=-f$ twice. For the second, use $(z-x)^{-1}=-i\int_0^\infty e^{iv(z-x)}\,dv$ with $z=1/w$. Since $|f(v)|\leq1$ on the real axis, this integral converges absolutely. The last assertion is the dilation rule for free cumulants, or directly for the inverse Cauchy transform.
+\end{proof}
+
+One natural guess for the classical predecessor is a Gaussian with a random variance. This guess has a useful test which only involves the connected pairings.
+
+\begin{thm}
+For every $u>0$, the law $\mu^{*u}$ admits no representation as the law of $\sqrt V Z$ with $V\geq0$ independent of a standard Gaussian $Z$.
+\end{thm}
+
+\begin{proof}
+Put $H(z)=\sum_{n\geq1}a_n(2z)^n/(2n)!$. Its coefficients are bounded by $1/n!$. The L\'evy measure has all exponential moments outside $[-1,1]$ by the bound on $\rho$, so the moment generating function of $\mu^{*u}$ at $t$ is $\exp(uH(t^2/2))$. Conditioning on $V$ would give
+\[
+ E(e^{zV})=\exp(uH(z))
+\]
+first for $z\geq0$ and then everywhere by analyticity. In particular $Re\,H(6+6i)\leq H(6)$.
+
+Here are details of a finite rational check of the reverse inequality. Set $d_0=d_1=1$ and $d_{n+2}=2d_{n+1}-2d_n$, so $d_n=Re(1+i)^n$. The recurrence of Section 1 gives
+\[
+ \sum_{n=1}^{22}\frac{12^na_n(d_n-1)}{(2n)!}
+ =\frac{357960863350326853129641457355724}
+ {208015492364565547000667062109375}>\frac{17}{10}.
+\]
+Since $|6+6i|<9$, the absolute error is at most
+\[
+ \frac1{23!}\left(\frac{9^{23}}{1-9/24}+\frac{6^{23}}{1-6/24}\right)<\frac{11}{20}.
+\]
+This contradicts the required inequality, independently of $u$.
+\end{proof}
+
+This obstruction is invisible at low orders. At $u=1$ the moments of $V$ would be the numbers $b_n=m_{2n}(\mu)/(2n-1)!!$, and the Hankel matrices $(b_{i+j})$ and $(b_{i+j+1})$ are positive definite up to size $59$. The first negative determinant appears at size $60$, as checked by \texttt{third.py}. We will come back to this phenomenon in Section 12.
+
+\section{The Askey-Wimp-Kerov family}
+
+The Jacobi coefficients of the Gaussian are $1,2,3,\ldots$ What if we start at $1+c$ instead? For $c>-1$ the Askey-Wimp-Kerov law $\mu_c$ is the symmetric probability measure whose monic orthogonal polynomials satisfy
+\[
+ P_0=1,\qquad P_1=x,\qquad xP_n=P_{n+1}+(n+c)P_{n-1},\qquad n\geq1.
+\]
+Thus $\mu_0=g_1$ and the variance is $1+c$. We put $\mu_{-1}=\delta_0$. To see determinacy, iterate the recurrence to compute $m_{2n}$. There are at most $4^n$ paths of length $2n$, each with $n$ down steps of weight at most $n+|c|$. This gives Carleman's condition.
+
+\begin{lem}
+With $G_c=G_{\mu_c}$, $J_c=1/G_c$ and $\phi_c(z)=J_c^{-1}(z)-z$, we have
+\[
+ G_c'=1-zG_c+cG_c^2,\qquad
+ (\phi_c-c/z)(1+\phi_c')=1/z.
+\]
+The first formula holds on the upper half-plane and the second on the cone of inversion at infinity. Both hold formally at infinity as well.
+\end{lem}
+
+\begin{proof}
+The first identity is Kerov's Riccati equation, recalled in \cite{bbls}. It gives $J_c'=J_c(z-J_c)-c$. Differentiating $J_c(z+\phi_c(z))=z$ now gives the second identity. The same operations apply to the moment expansions at infinity.
+\end{proof}
+
+Set $a=1+c$ and $Q=\phi_c/a$. The equation we obtain is
+\[
+ Q+(aQ-c/z)Q'=1/z.
+\]
+For $c\leq0$ the expression $aQ-c/z$ is a convex combination. We will make use of this at the level of polynomials, without assuming that $Q$ is the Cauchy transform of a probability measure.
+
+\begin{thm}
+For $-1<c\leq0$ the sequence
+\[
+ L(x^n)=\frac{\kappa_{n+2}(\mu_c)}{1+c},\qquad n\geq0,
+\]
+defines a strictly positive moment functional on real polynomials. In particular $\mu_c$ is freely infinitely divisible.
+\end{thm}
+
+\begin{proof}
+Put $M=aL-c\delta_0$, where $\delta_0(p)=p(0)$. For a polynomial $p$ use the divided difference
+\[
+ Dp(x,y)=\frac{p(x)-p(y)}{x-y},
+\]
+extended polynomially across the diagonal. The equation for $Q$ reads
+\[
+ L(p)=p(0)+(L\otimes M)(\partial_x Dp).
+\]
+Indeed $Q=\sum_{n\geq0}L(x^n)z^{-n-1}$, and for $p(x)=x^n$ the correction term is
+\[
+ \sum_{j=0}^{n-2}(j+1)L(x^j)M(y^{n-2-j}),
+\]
+which is precisely the coefficient in $-(aQ-c/z)Q'$.
+
+Since $L(1)=1$, we can proceed by induction. Suppose $L$ is strictly positive on squares of nonzero polynomials of degree at most $n-1$. There is then a unique monic polynomial $p$ of degree $n$ orthogonal for $L$ to all lower degrees, by solving a nonsingular linear system. The elementary identity
+\[
+ \partial_x D(p^2)=(Dp)^2+2p(x)\partial_x Dp
+\]
+is the point of the argument. The last term disappears after applying $L$ in the first variable, since $\partial_x Dp$ has degree at most $n-2$ in $x$. We get
+\[
+ L(p^2)=p(0)^2+a(L\otimes L)((Dp)^2)-c L\big(Dp(x,0)^2\big)>0.
+\]
+Indeed $Dp$ is nonzero and has degree at most $n-1$ in each variable. The tensor product of the $2$ positive definite Gram matrices is positive definite, $a>0$ and $-c\geq0$. Orthogonality now proves the induction step for every polynomial of degree at most $n$.
+
+By the Hamburger moment theorem there is a representing probability measure, which we can symmetrize since all odd moments vanish. Denote it by $\rho_c$. Then $\mathcal L(a\rho_c)$, in the notation for laws of Section 1, has as classical cumulants the free cumulants of $\mu_c$. Its liberation has the same moments as $\mu_c$, hence equals $\mu_c$ by determinacy.
+\end{proof}
+
+For the original Gaussian this argument is particularly simple. If $p$ is the next monic orthogonal polynomial for the shifted sequence, the identity becomes
+\[
+ L(p^2)=p(0)^2+(L\otimes L)((Dp)^2).
+\]
+Thus one can prove positivity of the connected pairing numbers directly from their recurrence. The matrix construction gives the additional information of how to realize the measure.
+
+\medskip
+
+The proof by squares fails for $c>0$. This alone says nothing about free infinite divisibility. We now show that the minus sign forces an obstruction at the other end of the Cauchy transform, near $z=0$.
+
+\begin{thm}
+For $c>0$ the Askey-Wimp-Kerov law $\mu_c$ is not freely infinitely divisible.
+\end{thm}
+
+\begin{proof}
+Suppose it is. By symmetry and finite variance, the free L\'evy-Khintchine formula gives $\phi_c=G_\tau$ for a finite symmetric positive measure $\tau$ of mass $1+c$. Set
+\[
+ W(z)=\phi_c(z)-\frac c z.
+\]
+By the preceding lemma and analytic continuation we have the product identity
+\[
+ W(z)\left(1+W'(z)-\frac c{z^2}\right)=\frac1z,\qquad Im\,z>0.
+\]
+Only the product identity is continued here. There is no need to continue the inverse $J_c^{-1}$ as an inverse.
+
+On the positive imaginary axis $iyW(iy)$ is real and tends to $1$ as $y\to\infty$. The identity shows it never vanishes. Hence
+\[
+ 0\leq\lim_{y\downarrow0}iyW(iy)=\tau(\{0\})-c.
+\]
+Consequently $\sigma=\tau-c\delta_0$ is a probability measure and $W=G_\sigma$.
+
+Put $S(s)=\int(s+x^2)^{-1}\,d\sigma(x)$ for $s>0$. Then $W(iy)=-iyS(y^2)$. Substituting $s=y^2$ in the product identity gives
+\[
+ \frac1{S(s)}=c+s-sS(s)-2s^2S'(s).
+\]
+Write $p=\sigma(\{0\})$. By dominated convergence both $sS(s)$ and $-s^2S'(s)$ tend to $p$ at zero. Thus $1/S(s)\to c+p>0$. In particular $S$ stays bounded, forcing $p=0$ and $S(0+)=1/c$.
+
+At this point the Cauchy-Schwarz inequality gives
+\[
+ \left(\frac1S\right)'(s)=
+ \frac{\int(s+x^2)^{-2}\,d\sigma(x)}
+ {\left(\int(s+x^2)^{-1}\,d\sigma(x)\right)^2}\geq1.
+\]
+Hence $1/S(s)\geq c+s$. Returning to the equation, we obtain
+\[
+ \frac{d}{dy}\big(yS(y^2)\big)=S(s)+2sS'(s)
+ =\frac{c+s-1/S(s)}s\leq0.
+\]
+But $yS(y^2)$ is strictly positive for $y>0$ and tends to $0$ at the origin. This is impossible.
+\end{proof}
+
+The degenerate endpoint is immediate. Together with the positive result this gives the full range, including the stronger divisibility property.
+
+\begin{cor}
+For $c\geq-1$ the following $3$ conditions are equivalent. The law $\mu_c$ is freely infinitely divisible, it is freely selfdecomposable, and $-1\leq c\leq0$.
+\end{cor}
+
+\begin{proof}
+Free selfdecomposability implies free infinite divisibility. Conversely Hasebe, Sakuma and Thorbj\o rnsen \cite{hst} proved free selfdecomposability throughout $[-1,0]$.
+\end{proof}
+
+\section{The variance profile and a recursion}
+
+What happens if we drop the term $-1/N$ in the entry variances of the matrix in Section 2? A single entry barely changes if its indices are fixed. The effect on the spectrum can be described exactly in terms of the Hermite polynomials.
+
+\begin{thm}
+Let $B_N$ be real symmetric with independent fair signs on and above the diagonal, scaled according to
+\[
+ (B_N)_{ij}=\frac{\varepsilon_{ij}}{\sqrt{\max(i,j)}}\qquad(i\leq j).
+\]
+Its empirical spectral law converges in probability to $\mu_1=\rho\boxplus\gamma_1$, the law obtained by deleting the first row and column of the Gaussian Jacobi matrix and taking the spectral measure at the new first basis vector.
+\end{thm}
+
+\begin{proof}
+The variance profile is now $W+1$. The row and cycle estimates of Section 2 still hold with the same upper bounds, and the tree integrals are finite by expansion over subsets of edges. Each term is a product of the old integrals over the components of a forest.
+
+Use the formal even moment series $A(t)=\sum_{n\geq0}s_nt^n$ of $\rho$ and let $B(t)$ be the corresponding series of the limiting tree sums for $W+1$. Color each edge black for $W$ and white for $1$. The black component of the root, if it has $j$ edges, has $2j+1$ places to insert an ordered list of white edges, each leading to an arbitrary tree. Since the white edges have constant weight, their $2$ ends impose no dependence. Thus
+\[
+ B(t)=\sum_{j\geq0}\frac{s_jt^j}{(1-tB(t))^{2j+1}}
+ =\frac1{1-tB(t)}A\left(\frac{t}{(1-tB(t))^2}\right).
+\]
+In terms of $H(z)=B(1/z^2)/z$ this says $H(z)=G_\rho(z-H(z))$. The equation determines the coefficients successively.
+
+Deleting the first Jacobi level gives $\mu_1$, since the new coefficients start at $2$. By the continued fraction and $J_{g_1}^{-1}(z)-z=G_\rho(z)$ we have
+\[
+ G_{\mu_1}(z)=z-J_{g_1}(z)=G_\rho\big(z-G_{\mu_1}(z)\big).
+\]
+Thus $H$ is its formal Cauchy transform. Moment determinacy of $\mu_1$ gives the asserted convergence as in Section 2. The last display also holds analytically near infinity on a cone. Inverting there gives $R_{\mu_1}(w)=R_\rho(w)+w$, proving the decomposition of \cite{bbls}.
+\end{proof}
+
+So the $2$ profiles give the measures appearing in $J_{g_1}^{-1}(z)-z$ and $z-J_{g_1}(z)$, respectively. The second law has a semicircular summand and, as we have seen, fails to be freely infinitely divisible.
+
+\medskip
+
+Here is an experiment with $2$ by $2$ matrices. We specify the law at each step, using independent copies of a variable with the preceding law.
+
+Start with $X_1=0$. Given the law of $X_n$, take independent copies $X,Y$ and an independent fair sign $\varepsilon$. Independently, with probability $1/(n+1)$ set $X_{n+1}=0$. Otherwise put
+\[
+ X_{n+1}=\frac{X+Y}2+\varepsilon\sqrt{\left(\frac{X-Y}2\right)^2+\frac1n}.
+\]
+In particular $X_2$ takes the values $-1,0,1$ with probabilities $1/4,1/2,1/4$. The variance at step $n$ will be $1-1/n$. The $2$ choices of sign give precisely the eigenvalues of
+\[
+ C_n(X,Y)=\begin{pmatrix}X&1/\sqrt n\\1/\sqrt n&Y\end{pmatrix}.
+\]
+This observation also suggests a version of the experiment covering the other parameters.
+
+\begin{thm}
+The variables $X_n$ converge in moments and in law to the symmetric probability measure $\rho$ with moments $m_k(\rho)=\kappa_{k+2}(g_1)$ for $k\geq0$. More generally, fix $-1<c\leq0$, keep the same return probability, and make the following changes to the other outcome. Take $X$ of law $X_n$ and independently take $Y$ with law
+\[
+ (1+c)\,\mathrm{law}(X_n)-c\delta_0.
+\]
+Choose between the $2$ eigenvalues of $C_n(X,Y)$ with probabilities giving conditional mean $X$. The resulting laws converge in moments and weakly to the probability measure with moments $\kappa_{k+2}(\mu_c)/(1+c)$, $k\geq0$.
+\end{thm}
+
+\begin{proof}
+The diagonal entry $X$ lies strictly between the $2$ eigenvalues, so these probabilities exist and are unique. They give the spectral measure at the first basis vector, since this measure has mean $X$. For $c=0$ the $2$ coordinates are exchangeable. Averaging the spectral measures at the $2$ basis vectors therefore gives the same law after expectation. This average selects each eigenvalue with probability $1/2$, recovering the original experiment.
+
+Write $u_{n,k}=E(X_n^k)$ and $v_{n,k}=E(Y^k)$, so $v_{n,0}=1$ and $v_{n,k}=(1+c)u_{n,k}$ for $k\geq1$. To compute the conditional $k$th moment on the branch without a return, expand $(C_n^k)_{11}$ as a sum over paths on $2$ sites. Staying at the first site gives $X^k$. For exactly $2$ changes of site we have
+\[
+ \frac1n\sum_{j=0}^{k-2}(j+1)X^jY^{k-2-j},
+\]
+since the $j$ stays at the first site split into those before departure and those after return. Any further term has at least $4$ changes, hence a factor $1/n^2$ and degree at most $k-4$.
+
+Starting with $u_{n,0}=1$, assume convergence in lower degrees. Their boundedness gives
+\[
+ (n+1)u_{n+1,k}-nu_{n,k}
+ =\sum_{j=0}^{k-2}(j+1)u_{n,j}v_{n,k-2-j}+O_k(1/n).
+\]
+The right hand side converges, so $u_{n,k}$ tends to the same limit by Ces\`aro averaging. At $k=2$ the right hand side is exactly $1$, giving the variance formula.
+
+The odd moments vanish by symmetry. For the limits $b_m$ in degree $2m$ we recover the recurrence of Section 4 with $a=1+c$,
+\[
+ b_m=a m\sum_{j=0}^{m-1}b_jb_{m-1-j}+(1-a)(2m-1)b_{m-1}.
+\]
+Here $m\sum_{j=0}^{m-1}b_jb_{m-1-j}\geq(2m-1)b_{m-1}$, since for $m\geq2$ the $2$ end terms alone give $2m b_{m-1}$, and for $m=1$ the $2$ expressions agree. Thus $b_m\leq s_m$ by induction. Carleman's condition and the method of moments give weak convergence.
+\end{proof}
+
+For $c=0$ this gives another way to sample the connected Gaussian. The law of $X_n$ has finite support. For each pair of atoms $\pm x$ of total mass $p$, $x>0$, take $x(P-P')$ with $P,P'$ independent Poisson variables of mean $p/(2x^2)$. Sum these variables independently with a centered Gaussian of variance $\Pr(X_n=0)$. By Section 3 the sum converges in law to $\mu$.
+
+\section{A semicircle of random variance}
+
+Can we realize $g_1^-$ directly as a limiting eigenvalue law? We first use commuting matrices, then one Wigner matrix at different scales.
+
+For a real symmetric matrix $B$ of order $d$ put
+\[
+ B^{[N]}=\sum_{j=1}^N I_d^{\otimes(j-1)}\otimes B\otimes I_d^{\otimes(N-j)}.
+\]
+Its eigenvalues are all ordered sums of $N$ eigenvalues of $B$, with repetitions allowed. Thus $tr(e^{itB^{[N]}})=tr(e^{itB})^N$, where $tr$ is the normalized trace.
+
+\begin{thm}
+Let $A_N$ be the symmetric matrix given by
+\[
+ (A_N)_{ij}=\varepsilon_{ij}\sqrt{\frac1{\max(i,j)}-\frac1N}\qquad(1\leq i\leq j\leq N)
+\]
+with independent fair signs $\varepsilon_{ij}$. Form
+\[
+ T_N=diag(1/N,2/N,\ldots,N),\quad
+ B_N=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+ \otimes\left[(A_N\otimes I_{N^2})\left(I_{N^3}+(A_N^2\otimes T_N)^N\right)^{-1}\right].
+\]
+The empirical spectral law of $B_N^{[N]}$ converges in probability to $g_1^-$.
+\end{thm}
+
+\begin{proof}
+For each eigenvalue $x$ of $A_N$ the new eigenvalues of $B_N$ are
+\[
+ \pm\frac{x}{1+(kx^2/N)^N},\qquad 1\leq k\leq N^2.
+\]
+The point is that the denominator leaves about $N/x^2$ entries appreciably different from zero for fixed $x\ne0$. Let us check the limit without using a sharp cutoff. We have
+\[
+ N\big(tr(e^{itB_N})-1\big)=\int L_N(x)\,d\rho_N(x),\qquad
+ L_N(x)=\frac1N\sum_{k=1}^{N^2}\left[\cos\left(\frac{tx}{1+(kx^2/N)^N}\right)-1\right].
+\]
+For $x\ne0$ this is a right endpoint sum with mesh $x^2/N$ on $[0,Nx^2]$, for the function
+\[
+ \frac{\cos(tx/(1+u^N))-1}{x^2}.
+\]
+Thus $L_N(x)$ converges uniformly on compact sets away from $0$ to $(\cos(tx)-1)/x^2$. Indeed the variation in $u$ is at most $|t/x|$, and the integrand converges to $(\cos(tx)-1)1_{u<1}/x^2$ off $u=1$, uniformly in those $x$ at each such $u$. Its absolute value is bounded by $(t^2/2)\min(1,u^{-2})$. The same decreasing majorant bounds the absolute sums by $t^2$ for every $x$, including $0$.
+
+Since $\rho_N\to\rho$ and $\rho(\{0\})=0$, the integral tends in probability to $\log F_\mu(t)$. Taking the $N$th power now gives $F_\mu(t)$. More explicitly, on any subsequence where $\rho_N$ converges weakly almost surely the calculation applies to every real $t$ on that same event. The continuity theorem then gives the claimed convergence.
+\end{proof}
+
+This first solution still reflects the small jump construction, through the use of many commuting summands. We next obtain a matrix of order $N^3$ which uses just one Wigner matrix. The key is to understand the shape of the measure $\rho$.
+
+\medskip
+
+Recall that $d\rho(x)=h(|x|)\,dx/\pi$. We use the following facts from Hasebe and Ueda \cite{hu}. For $x>0$ the point $g(x)-ih(x)$ is the unique solution of $G_{g_1}(z)=1/x$ in the region
+\[
+ Re\,z>0,\quad Im\,z<0,\quad -(Re\,z)(Im\,z)<\pi/2,
+\]
+where the Cauchy transform is continued from above. We have $g'>0$, $h'<0$. With $b=g-x$ and $D=b^2+h^2$, the differential equations are
+\[
+ g'=\frac{b}{xD},\qquad h'=-\frac{h}{xD}.
+\]
+In particular $b>0$. We will need one more derivative.
+
+\begin{thm}
+The function $h$ is strictly convex on $(0,\infty)$. More precisely we have
+\[
+ x^2 h''(x)\geq\frac{11}{20h(x)},\qquad h(x)^2\leq 2\log(1/x)
+\]
+for $0<x\leq1/10$, and $x^2h''(x)>19/100$ for $1/10\leq x\leq1/5$.
+\end{thm}
+
+\begin{proof}
+Set $u=b^2/D$ and $v=xb$. Differentiation gives
+\[
+ xD'=4u-2-2v,\quad x^2h''=\frac{h}{D^2}P,\quad
+ P=D-1+4u-2v\geq D(1-x^2/4)-1,
+\]
+where the inequality follows by completing the square in $b/\sqrt D$.
+
+We give details of the finite estimates used in the proof. At $x=j/10$, $1\leq j\leq30$, we enclose $g-ih$ in a disc of radius $r=10^{-4}$ about $g_j-ih_j$. The centers are rational numbers given in \texttt{height.py}. To check them put $G=G_{g_1}$. Its continuation is
+\[
+ G(z)=-i\int_0^\infty e^{izt-t^2/2}\,dt,\qquad G'=1-zG.
+\]
+In the Taylor polynomial $P_{81}$ at zero use $c_0=-1.25331413731550i$, $c_1=1$, $c_k=-c_{k-2}/k$. At all centers $|z|^2<12$, so the error is bounded by
+\[
+ e^6\,10^{-13}+8\frac{6^{41}}{41!}<10^{-10}.
+\]
+Indeed the error in the constant term is multiplied by $e^{-z^2/2}$ and the omitted even and odd series are bounded by geometric series. The program checks
+\[
+ |P_{81}(z)-10/j|<10^{-6},\qquad |1-zP_{81}(z)|>1/10
+\]
+at the centers. On the discs $-Im\,z<2$, so $|G''|\leq5\sqrt{2\pi}e^2<100$ by the integral. The linear term on each circle therefore dominates the constant error and the quadratic remainder. Rouch\'e's theorem gives the claimed enclosures, since the discs lie in the region of uniqueness.
+
+For $j/10\leq x\leq(j+1)/10$, put
+\[
+ l=g_j-r-(j+1)/10,\quad L=g_{j+1}+r-j/10,\quad
+ m=h_{j+1}-r,\quad M=h_j+r.
+\]
+By monotonicity $l\leq b\leq L$ and $m\leq h\leq M$. On all $29$ intervals the rational checks give $l,m>0$ and
+\[
+ P\geq l^2+m^2-1+\frac{4l^2}{l^2+M^2}-2(j+1)L/10>3/100.
+\]
+On the first interval we also have $h>1.5$ and $2.25<D<4.3$. Thus $x^2h''\geq(h/D)(1-1/D-x^2/4)>.19$.
+
+For $x\leq1/10$ we have $h\geq h(1/10)>1.8$. Since $bh<\pi/2$, we obtain
+\[
+ x^2h''\geq\frac{1-1/(1.8)^2-1/400}{h(1+\pi^2/(4(1.8)^4))}>\frac{.55}{h}.
+\]
+Also $x(h^2)'=-2h^2/D\geq-2$. Integrating from $x$ to $1/10$ and using $h(1/10)<2$ gives the logarithmic estimate.
+
+Finally for $x\geq3$ we claim $1<v<1.3$ and $x^2h<.3$. They hold at $3$ by the last disc. To see that they persist, observe that
+\[
+ xv'=v+x^2(u/v-1),\qquad x(x^2h)'=(2-1/D)x^2h.
+\]
+At $v=1$ the first right hand side is at least $1-x^4h^2>0$. At $v=1.3$ it is at most $1.3-9(.3/1.3)<0$. In the indicated region $D=(v^2+x^2h^2)/x^2<.2$, so the second right hand side is negative. This proves the claim by a first exit argument. Here $u>.99$, and $P>-1+4(.99)-2(1.3)>0$, as required.
+\end{proof}
+
+\medskip
+
+We now have a way to randomize the variance which works. The semicircle of variance $1$ is the law of twice the first coordinate of a uniform point on the unit sphere in $\mathbb R^4$. Thus we should look for a rotation invariant random vector with prescribed first coordinate. It is convenient to work in one extra dimension.
+
+\begin{thm}
+For every $t>0$ the law $\mu^{*t}$ is a scale mixture of semicircles. More precisely, if $S$ has the semicircle law of variance $1$, there is an independent variable $V_t\geq0$ such that
+\[
+ \sqrt{V_t}\,S\sim\mu^{*t},\qquad
+ E(V_t^n)=\frac{1}{C_n}\sum_{D\in P_2(2n)}B_{G_D}(t).
+\]
+Here $C_n=\binom{2n}n/(n+1)$ is the $n$th Catalan number. These moments determine the law of $V_t$ on $[0,\infty)$.
+\end{thm}
+
+\begin{proof}
+Write $q(s)=h(\sqrt s)/(\pi s)$. Since $h$ is decreasing and convex, $h(\sqrt s)$ is decreasing and convex. Multiplication by $1/s$ preserves these properties here, so $q''\geq0$. On $\mathbb R^5$ take the density
+\[
+ \frac{t}{\pi^2}\,q''(\|y\|^2).
+\]
+Its projection on the first coordinate away from zero has density
+\[
+ \frac{t}{\pi^2}\int_{\mathbb R^4}q''(x^2+\|z\|^2)\,dz
+ =t\int_0^\infty u q''(x^2+u)\,du=tq(x^2).
+\]
+We used polar coordinates and integration by parts. The boundary terms at infinity vanish since $q$ is convex decreasing to $0$, with $s|q'(s)|\leq2q(s/2)$.
+
+This projection is exactly the L\'evy measure of $\mu^{*t}$. The density in dimension $5$ therefore defines a L\'evy measure, by $1\wedge\|y\|^2\leq\sum_j(1\wedge y_j^2)$. Take the symmetric infinitely divisible vector $Y$ with this L\'evy measure and no Gaussian part. Its first coordinate has law $\mu^{*t}$ and its first $4$ coordinates have a rotation invariant joint law. Put
+\[
+ V_t=(Y_1^2+Y_2^2+Y_3^2+Y_4^2)/4.
+\]
+Conditioning on the radius gives the required representation, using an independent uniform direction also at radius zero. In fact $Y_1$ has a density, since $h$ is bounded below near zero by a positive constant and hence $|F_\mu(u)|\leq e^{-c|u|}$ for large $|u|$ and some $c>0$. Thus $V_t>0$ almost surely.
+
+Independence gives the moment formula by Section 3. All exponential moments of $\mu^{*t}$ are finite, so $E(V_t^n)\leq (2n)!\,E(e^{|Y_1|})$. This implies the Stieltjes form of Carleman's condition.
+\end{proof}
+
+For $t=1$ put $b_n=E(V_1^n)$. The first values, starting at $n=0$, are
+\[
+ 1,\quad 1,\quad 2,\quad \frac{34}5,\quad \frac{489}{14},\quad\ldots
+\]
+We explain how to turn these rational numbers into deterministic scales. This avoids having to sample the vector $Y$ in the proof.
+
+\begin{thm}
+Write $[x]$ for the integer part of $x$. Let $H=(b_{i+j})$ and $K=(b_{i+j+1})$ for $0\leq i,j<N$. Choose a basis $v_j$ with $Kv_j=\lambda_j Hv_j$ and $v_i^tHv_j=\delta_{ij}$. Write $p_j=(e_0^tHv_j)^2$. Form a diagonal matrix $D_N$ of order $N^2$ with $[N^2p_j]$ copies of $\sqrt{\lambda_j}$ for each $j$ and zeros in the remaining places. Then
+\[
+ D_N\otimes W_N\longrightarrow g_1^-
+\]
+in empirical spectral law and in moments, in probability, for the usual symmetric Wigner matrix $W_N=(\varepsilon_{ij}/\sqrt N)$ of independent fair signs up to symmetry.
+\end{thm}
+
+\begin{proof}
+The mixing measure has unbounded support. Indeed $m_{2n}(\mu)\geq a_n$, the recurrence for $a_n$ gives factorial growth, and $C_n\leq4^n$. Thus $H,K$ are positive definite. The matrix $H^{-1}K$ represents multiplication by $x$ compressed to polynomials of degree less than $N$ in the scalar product given by $H$. Its spectral measure at $1$ is $\sum_j p_j\delta_{\lambda_j}$, with $\sum_jp_j=1$. The first $N$ powers applied to $1$, from degree $0$ through $N-1$, give the corresponding monomials. Taking scalar products shows exactness through degree $2N-2$, and inserting one further multiplication between the last $2$ monomials gives degree $2N-1$.
+
+These quadrature laws converge by moment determinacy. Rounding the multiplicities down moves at most $1/N$ of the mass to $0$. The moments still converge by uniform integrability, since every higher moment is eventually bounded by the corresponding exact value. Finally the eigenvalues of the tensor product are all the products of the $2$ eigenvalue lists. Wigner's theorem \cite{wig} and the preceding result give the assertion.
+\end{proof}
+
+Thus the same combinatorics which excludes a Gaussian of random variance supplies the variance of the semicircle. The only random entries needed in the last construction are those of a single Wigner matrix.
+
+\section{A domain of inversion}
+
+Does the connected Gaussian $\mu=g_1^-$ itself have a classical predecessor $g_1^{--}$, with $(g_1^{--})^+=\mu$? To study the free infinite divisibility of $\mu$, put
+\[
+ \psi(t)=-\log F_\mu(t),\qquad f(t)=\psi''(t)=F_\rho(t),\qquad
+ H(z)=\int_0^\infty e^{zt-\psi(t)}\,dt.
+\]
+We have $\psi(t)/t\to\infty$ as $t\to+\infty$. Indeed the substitution $u=tx$ in the L\'evy formula gives
+\[
+ \frac{\psi(t)}t=\frac2\pi\int_0^\infty\frac{1-\cos u}{u^2}h(u/t)\,du.
+\]
+Already the integral over $[1,2]$ tends to infinity. Thus $H$ is entire. For $Re\,z<0$ we have $G_\mu(-iz)=-iH(z)$. The continuation of $G_\mu$ is therefore available everywhere. It remains to find the domain on which to invert it.
+
+Here is the estimate which controls the unbounded end of this domain. Along the way we obtain strict log concavity of the Fourier transform on the real axis.
+
+\begin{thm}
+The Fourier transform of $\rho$ satisfies
+\[
+ f(t)\geq\frac3{\max(8,|t|)^2}
+\]
+on the real line. In particular $\psi$ is strictly convex, with $\psi'$ increasing from $0$ to infinity on $[0,\infty)$.
+\end{thm}
+
+\begin{proof}
+For $t>0$, integration by parts twice gives
+\[
+ t^2 f(t)=\frac2\pi\int_0^\infty (1-\cos(tx))h''(x)\,dx.
+\]
+At zero we have $h^2\leq2\log(1/x)$ and $x|h'|\leq1/h$. At infinity $h$ decreases to $0$ and $h'$ increases to $0$. These facts justify the boundary terms.
+
+For $t\geq24$ use only $1/4\leq u=tx\leq4$. Here $x\leq1/6$ and Section 6 gives
+\[
+ x^2h''(x)\geq\frac{.55}{\sqrt{2\log(4t)}}.
+\]
+Indeed for $x\leq.1$ this follows from $x\geq1/(4t)$, and for the remaining $x$ the bound $.19$ suffices. Integrating the Taylor lower bound for $1-\cos u$ through degree $12$ gives
+\[
+ \int_{1/4}^4\frac{1-\cos u}{u^2}\,du>1.21,\qquad
+ t^2 f(t)\geq\frac{2t}{\pi}\frac{.55\cdot1.21}{\sqrt{2\log(4t)}}>3.
+\]
+The lower bound increases for $t\geq24$.
+
+On $[0,24]$ we use the entire series of Section 3. The program \texttt{cap.py} verifies on the mesh $t=j/8$, $0\leq j\leq192$, that
+\[
+ f(t)>\frac3{\max(8,t)^2}+.002.
+\]
+Since $|f''|\leq m_2(\rho)=1$, linear interpolation loses at most $1/512$. The comparison function is convex on each mesh interval. This proves the bound, and superlinear growth of $\psi$ gives the last assertion.
+\end{proof}
+
+We describe the precision of this and the subsequent finite calculations. All series for $\psi,\psi',f$ are obtained by differentiating
+\[
+ \psi(t)=\sum_{n\geq1}(-1)^{n+1}a_n\frac{t^{2n}}{(2n)!}.
+\]
+At $|t|\leq24$ the terms in all $3$ series have majorant $(2n)^2 288^n/n!$. At $n=1000$ this is less than $10^{-90}$ and the subsequent ratios are less than $1/2$. Horner evaluation in $-(t/24)^2$, after factoring out $t/24$ for $\psi'$, uses integers with common denominator $2^{192}$. Coefficient and product rounding each cost at most $2^{-192}$ per step, with no amplification. The resulting errors are less than $10^{-52}$. In particular we have
+\[
+ \psi(24)>48,\qquad 2.4<\psi'(24)<3,\qquad 1.99<\psi'(8)<2.
+\]
+
+\medskip
+
+We want to solve $H(z)=\xi$ for $Re\,\xi>0$. Write $z=y+ib$. We will bound a domain containing the left half-plane by curves along which $Re\,H<0$. These curves extend to infinity, and the behavior of $H$ between them will give exactly one solution.
+
+Put $\omega=8/3$. In the upper half-plane take the following curve, with the pieces traversed in the indicated order.
+\[
+\begin{array}{c|c|l}
+ y&b&\text{parameter}\\ \hline
+ 1&b&b\text{ decreases from infinity to }4/3\\
+ y&7/3-y&y\text{ increases from }1\text{ to }2\\
+ y&1/3&y\text{ decreases from }2\text{ to }\psi'(8)\\
+ \psi'(a)&\omega/a&a\text{ increases from }8\text{ to infinity}
+\end{array}
+\]
+The short third piece joins the second to the fourth without intersection elsewhere. Reflect this curve about the real axis and denote by $\Omega$ the region between the curves containing the real axis.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm,>=stealth]
+ \fill[magenta!6] (-1.9,-1.85) to (1,-1.85) to (1,-1.3333) to (2,-.3333) to (1.90,-.3333) .. controls (2.12,-.15) and (2.9,-.08) .. (3.5,-.05) to (3.5,.05) .. controls (2.9,.08) and (2.12,.15) .. (1.90,.3333) to (2,.3333) to (1,1.3333) to (1,1.85) to (-1.9,1.85) to cycle;
+ \draw[->] (-2,0) to (3.9,0) node[right] {$y$};
+ \draw[->] (0,-2) to (0,2) node[above] {$b$};
+ \foreach \s in {-1,1}{
+ \draw[thick,magenta] (1,\s*1.85) to (1,\s*1.3333) to (2,\s*.3333) to (1.90,\s*.3333) .. controls (2.12,\s*.15) and (2.9,\s*.08) .. (3.5,\s*.05);
+ }
+ \draw[dashed] (3.15,-.07) to (3.15,.07);
+ \node at (-.95,.85) {$\Omega$};
+ \node[right] at (1,1.53) {$(1,4/3)$};
+ \node[right] at (2,.6) {$(2,1/3)$};
+ \node[right] at (2,-.62) {$(\psi'(a),-\omega/a)$};
+\end{tikzpicture}
+
+{\small The domain in the $y+ib$ plane, with the short joining pieces enlarged.}
+\end{center}
+
+We start with the first $3$ pieces. Details of the finite part are included so that strict inequalities on whole segments can be distinguished from tests at individual points.
+
+\begin{lem}
+On the first $3$ pieces of the curve and their reflections we have $Re\,H(y+ib)<0$.
+\end{lem}
+
+\begin{proof}
+For $1\leq y\leq2$ and $0\leq b\leq7$, use the midpoint sums
+\[
+ t_j=\frac{2j+1}{100},\qquad
+ C(y,b)=\frac1{50}\sum_{j=0}^{1199}e^{yt_j-\psi(t_j)}\cos(bt_j),\qquad A(y)=C(y,0).
+\]
+On each cell of length $1/50$, $|y-\psi'|\leq2$ and $|f|\leq1$. Thus the modulus of the second derivative of the complex integrand is at most $54e^{.02}$ times its modulus at the midpoint. The total error on $[0,24]$ is bounded by
+\[
+ \frac{54e^{.02}}{24\cdot50^2} A(y)<.001 A(y).
+\]
+By the tangent bound for $\psi$ at $24$, the remaining tail is at most $2.5e^{24y-48}$. Here are the finite inequalities checked by \texttt{cap.py}.
+\[
+ 5<A(1)<5.91,\qquad A''(1)<43,\qquad A(2)>590.
+\]
+In particular $H(1)<6$. For general $y$ in this interval $A(y)\geq e^{24(y-2)}A(2)$, so the tail costs less than $.005 A(y)$. At $y=1$ the tail is less than $10^{-8}$.
+
+The same program gives the following strict upper bounds, including both endpoints of each mesh.
+\[
+\begin{array}{c|c|c}
+ (y,b)&\text{integer range}& C(y,b)/A(y)\\ \hline
+ (1,j/48)&64\leq j\leq336&<-.0035\\
+ (j/96,7/3-j/96)&96\leq j\leq192&<-.08\\
+ (j/96,1/3)&190\leq j\leq192&<-.08
+\end{array}
+\]
+The first line loses at most $43/(8\cdot48^2)<.0005 A(1)$ by linear interpolation. On the other lines the second derivative along the line is at most $2\cdot24^2 A(y)$ in absolute value. Across one cell $A$ changes by a factor at most $e^{1/4}$. The interpolation loss is thus at most
+\[
+ \frac{2\cdot24^2e^{1/4}}{8\cdot96^2} A(y)<.021 A(y).
+\]
+The chord of $-.08 A$ lies below $-.08 A$ by convexity of $A$. Combining these estimates with the integral errors proves the desired signs through $b=7$.
+
+For clarity, the finite sums use the same fixed denominator $2^{192}$ as above. Exponentials with argument of modulus at most $1$ are evaluated through degree $50$, with tail at most $3/51!$. To evaluate $e^{-\psi(t_j)}$ we divide the exponent by $64$ and square $6$ times. For the other factor we take odd powers of $e^{(y+ib)/100}$. A rounded complex product costs less than $2/2^{192}$ in modulus. The first exponential thus has error less than $10^{-47}$, allowing a factor of $3$ per squaring. For the powers, telescoping at most $2400$ factors of modulus below $e^{.021}$ gives error below $10^4 e^{2400\cdot.021}10^{-47}<10^{-20}$. The sum errors are less than $10^{-15}$ even with the factor $t_j^2$. The integer tests include larger margins.
+
+For $y=1$, $b\geq7$, shift the integration path up by $i$. The entire L\'evy formula gives, for $0\leq v\leq1$,
+\[
+ |F_\mu(t+iv)|\leq F_\mu(t) F_\mu(iv),\qquad
+ 1\leq F_\mu(iv)\leq\exp(e^{1/2}-1)<2.
+\]
+Indeed in the real part of the exponent the increase is bounded by the integral of $(\cosh(vx)-1)/x^2$, and the series bound uses $a_n\leq(2n)!/(2^nn!)$. This justifies the shift by superlinear growth. The horizontal part has modulus at most $2e^{-b}H(1)$. The vertical part has real part $-\int_0^1e^{-bv}\sin(v)F_\mu(iv)\,dv$. Since $\sin v\geq5v/6$ on this interval, we have
+\[
+ Re\,H(1+ib)\leq 12e^{-b}-\frac5{6b^2}\big(1-(b+1)e^{-b}\big)<0.
+\]
+The last inequality holds at $7$ and persists since $b^2e^{-b}$ decreases. Reflection gives the other half of the result.
+\end{proof}
+
+On the last piece, $e^{yt-\psi(t)}$ has its maximum at $t=a$. The choice of $\omega$ makes the real part of the oscillating factor negative near this maximum. The following comparison keeps track of the rest of the integral.
+
+\begin{lem}
+For $a\geq8$ put $y=\psi'(a)$. Then
+\[
+ Re\,H(y+i\omega/a)<0,\qquad
+ Re\big(e^{-iab}H(y+ib)\big)>.02H(y)
+\]
+where the second assertion holds for $|b|\leq\omega/a$.
+\end{lem}
+
+\begin{proof}
+Split the integral at $a$ and set $t=a(1\pm u)$ on the $2$ sides. After removing the same factor $a e^{ya-\psi(a)}$, the weights are
+\[
+ w_\pm(u)=\exp\big(\pm yau-\psi(a(1\pm u))+\psi(a)\big).
+\]
+The minus weight is on $[0,1]$ and the plus weight on $[0,\infty)$. Compare these with
+\[
+ p_-(u)=e^{-3u^2/2},\qquad p_+(u)=(1+u)^3e^{-3u}.
+\]
+Both ratios $w_\pm/p_\pm$ decrease in $u$. Indeed the logarithms of the ratios have derivative zero at $0$ and second derivative at most zero, by $a^2f(a(1-u))\geq3$ and $a^2f(a(1+u))\geq3/(1+u)^2$.
+
+On $[0,1]$ put $q_\pm(u)=\cos(\omega(1\pm u))$ and $r(u)=\cos(\omega u)$. Beyond $1$ put $q_+=1$, $r=-1$. The following integral bounds are over the respective domains.
+\[
+\begin{array}{c|cc}
+ &\int p_\pm q_\pm&\int p_\pm r\\ \hline
+ - &<-.04&>.26\\
+ + &<-.20&>.02
+\end{array}
+\]
+For these $4$ inequalities \texttt{cap.py} integrates rational Taylor polynomials through degree $40$ in the arguments of the exponentials and cosines. The individual remainders on $[0,1]$ are below $6^{41}/41!<10^{-15}$. The tail of $p_+$ is $122e^{-3}/27$. The test allows $10^{-12}$ for the combined error.
+
+Each $q_\pm$ changes sign once from negative to positive. Replacing $p_\pm$ by $w_\pm$ therefore preserves the negative sign of the integral, by comparison with the ratio at the sign change. The actual cosine on the extended part is at most $1$. This gives the first assertion.
+
+In the same way $r-.02$ changes sign once from positive to negative. Both $p_\pm$ have integral at most $1$, so $\int w_\pm(r-.02)>0$. For $|ab|\leq\omega$ the cosine $\cos(abu)$ is at least $r(u)$ throughout. After rotation by $e^{-iab}$ this is precisely the comparison needed for the second assertion.
+\end{proof}
+
+We now have all the ingredients to go backwards twice.
+
+\begin{thm}
+The Cauchy transform of the connected Gaussian has a univalent inverse branch on the whole lower half-plane. In particular $g_1^-$ is freely infinitely divisible and there is a unique classical infinitely divisible law $g_1^{--}$ satisfying $(g_1^{--})^+=g_1^-$.
+\end{thm}
+
+\begin{proof}
+Fix $Re\,\xi>0$. Truncate the curves at $b=\pm B$ on the left and at $y=\psi'(a)$ on the right, with $B$ and $a$ large. Close on the left by horizontal segments and the line $y=-R$, and on the right by the vertical segment $|b|\leq\omega/a$. Orient the contour positively, going upwards on the right.
+
+On the left edge $|H|\leq1/R$. Uniformly for $y\leq1$, integration by parts against $e^{zt}$ gives
+\[
+ |H(y\pm iB)|\leq\frac1B\left(1+\int_0^\infty \psi'(t)e^{t-\psi(t)}\,dt\right).
+\]
+Thus $H-\xi$ lies in the open left half-plane along the contour except possibly on the right segment. On that segment $H(y)\to\infty$ as $a\to\infty$. By the second lemma
+\[
+ Re\big(e^{-iab}(H(y+ib)-\xi)\big)>0
+\]
+for all sufficiently large $a$. Hence a continuous argument of $H-\xi$ there is $ab$ plus an angle strictly between $-\pi/2$ and $\pi/2$. At the lower endpoint it lies in $(-3\pi/2,-\pi/2)$ and at the upper endpoint in $(\pi/2,3\pi/2)$, since both images lie in the left half-plane and $\omega<\pi$. Throughout the remaining contour the argument stays in $(\pi/2,3\pi/2)$. The winding number is exactly $1$.
+
+The contours exhaust $\Omega$, so $H(z)=\xi$ has exactly one solution there, counted with multiplicity. These simple solutions define a holomorphic univalent inverse $K$ on the right half-plane. Since $H$ takes the left half-plane into the right half-plane, $K(H(z))=z$ for $Re\,z<0$.
+
+It follows that the reciprocal Cauchy transform has the inverse
+\[
+ J_\mu^{-1}(z)=-iK(i/z),\qquad Im\,z>0.
+\]
+It agrees with the original branch near infinity, and the relation $K(H(z))=z$ shows that the reciprocal Cauchy transform is itself univalent on the upper half-plane. We are thus in the class of univalent inverses of Arizmendi and Hasebe \cite{ah}, which implies free infinite divisibility, see also \cite{hu}. Finally the Bercovici-Pata bijection gives the existence and uniqueness asserted.
+\end{proof}
+
+\section{The second predecessor}
+
+There is a simple combinatorial answer to what comes before the connected Gaussian. We use exactly the same decorated pairings as before and impose connectivity one more time.
+
+\begin{thm}
+The classical cumulants of $g_1^{--}$ vanish in odd orders and satisfy
+\[
+ k_{2n}(g_1^{--})=\sum_{D\in P_2(2n),\ G_D\ {\rm connected}} B_{G_D}(1)
+\]
+for $n\geq1$. Thus we take a connected pairing and partition its chords into groups, each group connected by crossings.
+\end{thm}
+
+\begin{proof}
+The weight $B_G(1)$ is multiplicative over the connected components of $G$. Group the terms of the moment formula in Section 3 according to the components of the crossing graph of $D$. As in Section 1 the resulting partition of the endpoints is noncrossing. Hence free cumulants select exactly the terms displayed above. These are the classical cumulants of the predecessor by the bijection. Indeed $\mu$ has moments of every order, so its free L\'evy measure has moments of every positive even order by \cite{bg}. This is also the classical L\'evy measure of $g_1^{--}$, which therefore has all moments. In fact the cumulants in even orders are bounded by $m_{2n}(\mu)$, so their exponential generating function is entire. The classical moment-cumulant formula and monotone convergence for the series of $\cosh$ then give all exponential moments of the predecessor.
+\end{proof}
+
+For example, on $6$ points we have $4$ connected pairings. Their crossing graphs are $3$ paths and a triangle. A path has $4$ connected partitions and the triangle has $5$. Thus the classical cumulant of order $6$ is $3\cdot4+5=17$. Here is the beginning of the table.
+\[
+\begin{array}{c|rrrr|rrrr}
+ &\multicolumn{4}{c|}{\text{Classical cumulants}}&
+ \multicolumn{4}{c}{\text{Moments}}\\
+ &2&4&6&8&2&4&6&8\\ \hline
+ g_1^{--}&1&2&17&267&1&5&62&1408\\
+ g_1^-&1&1&4&27&1&4&34&489\\
+ g_1&1&0&0&0&1&3&15&105\\
+ \gamma_1&1&-1&5&-56&1&2&5&14
+\end{array}
+\]
+The semicircle law has no further liberation under the bijection, since a classically infinitely divisible law with finite $4$th moment has $k_4\geq0$. The situation at the other end is quite different.
+
+\begin{question}
+Is $g_1^{--}$ freely infinitely divisible? More generally, how many times can we go backwards from the Gaussian under the Bercovici-Pata bijection?
+\end{question}
+
+The combinatorics can be continued indefinitely. For a graph $G$, consider chains of partitions of its vertices into connected sets, with each partition refining the next, allowing equality. Start with the empty chain. At each backward step, taking free cumulants restricts to connected diagrams by multiplicativity over components. Taking classical moments then appends one more partition, recording the groups of chords which belong to the same cumulant. Thus $j$ steps give moments counted by pairings with chains of length $j$. What remains at each step is positivity of the shifted cumulants.
+
+There is also an analytic pattern. Denote the successive laws, as long as they exist, by $\lambda_0=g_1$, $\lambda_1=g_1^-$, $\lambda_2=g_1^{--},\ldots$ Write $\log^{\circ j}$ for the $j$th iterate of the logarithm.
+
+\begin{thm}
+At every existing step $j\geq1$ the Fourier transform satisfies
+\[
+ -\log F_{\lambda_j}(t)\sim |t|\sqrt{2\log^{\circ j}|t|}
+\]
+as $|t|\to\infty$. In particular the second predecessor involves a double logarithm.
+\end{thm}
+
+\begin{proof}
+All laws in the chain are symmetric, centered and of variance $1$. Write $\psi_j=-\log F_{\lambda_j}$ and $H_j(r)=\int_0^\infty e^{rt-\psi_j(t)}\,dt$. At the start $\psi_0(t)=t^2/2$, and at later steps the induction hypothesis gives superlinear growth. Hence $H_j$ is entire and strictly increasing from $0$ to infinity on the real axis.
+
+Suppose $\lambda_{j+1}$ exists, and let $\tau$ be its finite variance measure. Then $G_\tau(z)=J_{\lambda_j}^{-1}(z)-z$. For $y>0$ define $r$ by $H_j(r)=1/y$. We have
+\[
+ \int\frac{y}{x^2+y^2}\,d\tau(x)=r+y.
+\]
+Indeed $G_{\lambda_j}(-ir)=-iH_j(r)$ by continuation. The inverse identity first holds for large $y$ and then for all $y>0$ by real analyticity, since $H_j'(r)>0$.
+
+Put $A=\log(1/y)$. For $j=0$ completing the square gives $\log H_0(r)\sim r^2/2$ as $r\to\infty$. For $j\geq1$ put $L(t)=\sqrt{2\log^{\circ j}t}$. We claim $r\sim L(A)$ as $y\downarrow0$. Fix $0<\epsilon<1$. At $r=(1-\epsilon)L(A)$ split the integral at $A^{1-\delta}$ for sufficiently small $\delta>0$. Up to the splitting point the contribution is at most $\exp(o(A))$, since $\psi_j\geq0$. Beyond it, $\psi_j(t)/t\geq (1-\epsilon/2)L(A)$ for large $A$, by the induction hypothesis and $L(A^{1-\delta})/L(A)\to\sqrt{1-\delta}$ for $j=1$ and $1$ for $j>1$. Thus $H_j(r)<e^A$. At $r=(1+\epsilon)L(A)$ the interval $[A,2A]$ alone gives more than $e^A$, since $L(2A)/L(A)\to1$. This proves the claim.
+
+In both cases write $M_y=\sqrt{2\log^{\circ(j+1)}(1/y)}$, so $r\sim M_y$. Let $\beta_y$ be the image of $\tau$ under $x\to x/y$, divided by $yM_y(1+u^2)$ in the new variable $u$. Its mass tends to $1$, and the identity above at $ay$ gives
+\[
+ \int\frac{a(1+u^2)}{a^2+u^2}\,d\beta_y(u)\longrightarrow 1
+\]
+for every $a>0$, since $M_{ay}/M_y\to1$. These identities imply weak convergence to $du/(\pi(1+u^2))$. Indeed, on the compactified half-line for $|u|$, any limit has mass $1$ and the indicated integrals. Subtracting the constant $a$ determines all the integrals of $1/(a^2+u^2)$ by continuity, hence the finite part by uniqueness of the Stieltjes transform. The stated Cauchy law satisfies the identities and accounts for the full mass. Symmetry gives the convergence on the line.
+
+Finally the L\'evy formula gives
+\[
+ \frac{y\psi_{j+1}(1/y)}{M_y}
+ =\int \frac{(1-\cos u)(1+u^2)}{u^2}\,d\beta_y(u)
+ \longrightarrow \frac1\pi\int_{\mathbb R}\frac{1-\cos u}{u^2}\,du=1.
+\]
+The test function is bounded and continuous at zero by extension. This finishes the induction.
+\end{proof}
+
+\section{Arbitrary depth}
+
+We would like to continue the chain indefinitely. We can do so with numbers, by computing moments from classical cumulants and then taking free cumulants. The question is whether these numbers always come from probability measures.
+
+Let $K_n(j)$ denote the formal classical cumulant of order $2n$ after $j$ backward steps. Thus $K_1(0)=1$, $K_n(0)=0$ for $n>1$, and the odd cumulants are always zero. We have
+\[
+\begin{array}{c|rrrrr}
+ j\backslash n&1&2&3&4&5\\ \hline
+ 0&1&0&0&0&0\\
+ 1&1&1&4&27&248\\
+ 2&1&2&17&267&6256\\
+ 3&1&3&39&962&36314\\
+ 4&1&4&70&2354&122582
+\end{array}
+\]
+The word formal can be removed from the first $3$ rows by the results above. For all the rows we have the following description.
+
+\begin{prop}
+For $n\geq1$ the numbers $K_n(j)$ are polynomials in $j$ of degree $n-1$. Their leading coefficients $d_n$ are given by $d_1=1$ and
+\[
+ 2(n-1)d_n=\sum_{p+q=n}\left(\binom{2n}{2p}-2n\right)d_p d_q
+\]
+for $n\geq2$, with positive indices in the sum.
+\end{prop}
+
+\begin{proof}
+A partition is called connected if its smallest noncrossing coarsening has one block. By the classical and free moment formulas, $K_n(j+1)$ is the sum over connected partitions of $2n$ points into even blocks, with weight $K_p(j)$ on a block of size $2p$. Indeed grouping all partitions by their noncrossing coarsening gives the free moment formula. This is the cumulant formula of Lehner \cite{lehner}.
+
+The one-block term cancels in $K_n(j+1)-K_n(j)$. By induction on $n$, terms with $k$ blocks have degree $n-k$. Thus only partitions with $2$ blocks matter for the leading term. Of the $\binom{2n}{2p}$ choices of the first block, exactly $2n$ are circular intervals, giving the disconnected cases. Division by $2$ forgets the ordering of the blocks. Summation of the difference now gives the recurrence and proves $d_n>0$.
+\end{proof}
+
+For instance we find
+\[
+ K_2(j)=j,\qquad K_3(j)=\frac{9j^2-j}2,\qquad K_4(j)=\frac{242j^3-87j^2+7j}6.
+\]
+
+These polynomials can be written in terms of the pairings of Section 8. For a graph $G$ let $L(G)$ be the lattice of partitions of its vertices into connected sets, ordered by refinement. For a finite lattice $L$ and $j\geq1$ let $Z(L,j)$ be the number of chains $x_1\leq\ldots\leq x_{j-1}$ in $L$, which is also the number of chains with $j$ steps from the bottom to the top. This is the zeta polynomial of Stanley \cite{st}.
+
+\begin{prop}
+For $n\geq1$ and $j\geq1$ we have
+\[
+ K_n(j)=\sum_D Z(L(G_D),j),
+\]
+with the sum over the connected pairings of $2n$ points. Moreover $Z(L,j)=\sum_k\chi_k(L)\binom jk$, where $\chi_k(L)$ is the number of strictly increasing chains with $k$ steps from the bottom to the top of $L$.
+\end{prop}
+
+\begin{proof}
+For an arbitrary pairing $D$ let $N_j(D)$ be the number of chains $\pi_1\leq\ldots\leq\pi_j$ in $L(G_D)$. We claim that the formal moment of order $2n$ at depth $j$ is the sum of $N_j(D)$ over all the pairings of $2n$ points. This holds at $j=0$. The weight $N_j$ is multiplicative over the components of the crossing graph, so as in Section 1 the free cumulants are obtained by restricting the sum to connected pairings. These are the classical cumulants at depth $j+1$. In the classical moment formula we then choose a partition $\pi$ of the chords into sets connected by crossings, and a chain of length $j$ below each of these sets. This amounts to a chain $\pi_1\leq\ldots\leq\pi_j\leq\pi$, which proves the claim by induction, and the first assertion with it. For the second assertion, record which steps of a chain from the bottom to the top are strict.
+\end{proof}
+
+For $n\geq2$ the bottom and the top are different, so $K_n(j)=\sum_{k=1}^{n-1}\chi_{nk}\binom jk$ with strictly positive integers $\chi_{nk}$, and the leading coefficient is $d_n=\chi_{n,n-1}/(n-1)!$. Thus $(n-1)!\,d_n$ counts the ways of merging the chords of a connected pairing into a single set, one union of $2$ sets at a time, with all the sets connected by crossings. The identities remain valid at $j=-1$, where we find the classical cumulants $1,-1,5,-56,\ldots$ of the semicircle law, and where $Z(L,-1)$ is the M\"obius number of $L$, see \cite{st}. This is the case $q=0$ of the formula of Josuat-Verg\`es \cite{jv} for the cumulants of the $q$-semicircle laws, where these numbers appear as values of Tutte polynomials. The program \texttt{lattice.py} confirms the proposition by enumeration for $n\leq6$ and $-1\leq j\leq4$.
+
+We can now give a precise form to the problem. Put
+\[
+ H_m^e(j)=\big(K_{a+b+1+e}(j)\big)_{0\leq a,b<m},\qquad e=0,1.
+\]
+These are the $2$ Hankel matrices for the square of a variable with the proposed finite variance measure.
+
+\begin{prop}
+The Gaussian has predecessors through depth $J$ if and only if $H_m^e(j)$ is positive semidefinite for every $m\geq1$, $e=0,1$ and $1\leq j\leq J$.
+\end{prop}
+
+\begin{proof}
+Necessity follows from Section 1 and the moment criterion as in Section 8. In the other direction the Stieltjes moment theorem gives a probability on $[0,\infty)$ with moments $K_{n+1}(j)$, $n\geq0$. Taking its symmetric square root gives $\tau_j$, and $\lambda_j=\mathcal L(\tau_j)$ has the prescribed classical cumulants. Its liberation has the same moments as $\lambda_{j-1}$.
+
+For determinacy, the connected partition formula gives $0\leq K_n(j)\leq m_{2n}(\lambda_{j-1})$. Starting with the Gaussian, the exponential generating series of the cumulants is therefore entire at every step. Exponentiating and using the series of $\cosh$ as in Section 8 gives all exponential moments of $\lambda_j$. Thus the equalities in moments are equalities in law.
+\end{proof}
+
+One can test all integer depths at once. The result below concerns arbitrarily many steps with a fixed number of moments.
+
+\begin{thm}
+For every integer $j\geq1$, both matrices $H_m^e(j)$ are positive definite for $1\leq m\leq24$. Thus up to and including order $96$ the formal chain is realized by classical infinitely divisible laws, with each arrow holding in moments through this order.
+\end{thm}
+
+\begin{proof}
+Write $\Delta_m^e(j)=\det H_m^e(j)$. Every term of the determinant has degree at most $D=m(m-1+e)$. We use Newton interpolation
+\[
+ \Delta_m^e(j)=\sum_{k=0}^D A_k\binom jk,\qquad
+ A_k=\sum_{i=0}^k(-1)^{k-i}\binom ki\Delta_m^e(i).
+\]
+Here $A_0=0$ except for $\Delta_1^0=1$. The program \texttt{backwards.py} verifies by integer arithmetic that all $9500$ coefficients with $k\geq1$ are strictly positive. For $j\geq1$ integral, the term $k=1$ alone suffices when $D>0$.
+
+For clarity, the computation at each depth starts from $M_0=1$ and uses
+\[
+ M_n=\sum_{p=1}^n\binom{2n-1}{2p-1} K_p(j) M_{n-p},\qquad
+ K_n(j+1)=\frac{[z^n](\sum_{p\geq0}M_pz^p)^{1-2n}}{1-2n}.
+\]
+The first formula singles out the block containing $1$. The second is Lagrange inversion of the free moment formula. We need only $n\leq48$ and $0\leq j\leq576$ for the determinants. Sylvester's criterion gives the assertion. Finally the quadrature argument of Section 6 applied to $H_{24}^0,H_{24}^1$ realizes the moments through degree $47$ of the squared variable. Taking the symmetric square root and applying $\mathcal L$ gives the last assertion.
+\end{proof}
+
+The same test gives more. By Section 6 the finite variance measure $\tau_1=\rho$ has a density which is decreasing and convex on the positive half-line. Such a density is a mixture of the triangles $(a-|x|)_+/a^2$, whose even moments are $a^{2i}/((i+1)(2i+1))$. This leads us to the matrices
+\[
+ T_m^e(j)=\big((a+b+e+1)(2a+2b+2e+1)K_{a+b+1+e}(j)\big)_{0\leq a,b<m},\qquad e=0,1,
+\]
+where positive definiteness for both shifts suffices for a mixing law at the corresponding order.
+
+\begin{thm}
+For every integer $j\geq1$, both matrices $T_m^e(j)$ are positive definite for $1\leq m\leq24$. Thus the laws realizing the formal chain through order $96$ can be taken of the form $\mathcal L(\tau)$, with $\tau$ a mixture of symmetric triangular laws, and these laws are scale mixtures of semicircles.
+\end{thm}
+
+\begin{proof}
+The entries have the same degrees as before, and \texttt{backwards.py} verifies that the $9500$ Newton coefficients with $k\geq1$ of this second family of determinants are strictly positive as well. The quadrature argument of Section 6 gives a law on $(0,\infty)$ with $24$ atoms $s$ having the first $48$ moments $(i+1)(2i+1)K_{i+1}(j)$. Mixing the triangles with $a=\sqrt s$ gives $\tau$, which has the moments of the preceding theorem. Its density is decreasing and convex on the positive half-line and bounded, so the proof of the mixture theorem of Section 6 applies to $\mathcal L(\tau)$, with $q''$ now a positive measure.
+\end{proof}
+
+This theorem contains the preceding one, since the matrices $H_m^e(j)$ are then moment matrices of the squared variable for a mixture of triangles.
+
+There is a trap in the use of polynomials. The same test with fractional depths gives the following negative determinants, also checked by the program.
+\[
+ \begin{array}{c|rrrr}
+ j&1/2&3/2&5/2&7/2\\ \hline
+ m\text{ with }\Delta_m^0(j)<0&4&7&12&17
+ \end{array}
+\]
+For example $\Delta_4^0(1/2)=-853349/8192$. Thus polynomial interpolation fails even halfway between the $2$ known predecessors. For integers $j\geq0$ we have $\binom jk\geq0$. At nonintegral $j$ their signs eventually alternate as $k$ increases. On the other hand, at each fixed order the difficulty disappears for large $j$. We prove this next.
+
+\section{The leading coefficients}
+
+To study the Hankel determinants at large depth we must understand the numbers
+\[
+ d_1=1,\quad d_2=1,\quad d_3=\frac92,\quad d_4=\frac{121}3,\quad d_5=\frac{6935}{12},\quad\ldots
+\]
+Their recurrence in Section 9 involves a difference of $2$ counts. We will realize the difference by an integral whose convexity will give positivity. The reason for looking for convexity comes from Section 6. A symmetric density convex on the positive half-line can be built out of triangles. We use this idea directly on the moment sequences, before we know that any density exists.
+
+For a symmetric density $u$ write $c_n(u)=\int x^{2n-2}u(x)\,dx$. The triangles $u_a(x)=(a-|x|)_+$, $a>0$, satisfy
+\[
+ c_n(u_a)=\frac{a^{2n}}{n(2n-1)}.
+\]
+We need an operation on $2$ triangles which produces the coefficients of the recurrence. We use the Hilbert transform without the factor $1/\pi$, namely $Hu(x)=\int u(y)/(x-y)\,dy$ in principal value.
+
+\begin{lem}
+For $u=u_a$, $v=u_b$ and almost every $x$, put
+\[
+ B(x)=\int_{\mathbb R}
+ \frac{x^2(u(y)-u(x))(v(x-y)-v(x))}{y^2(x-y)^2}\,dy
+ +Hu(x)v'(x)+Hv(x)u'(x)
+\]
+in principal value. This is an even integrable function of compact support. For $n\geq1$ we have
+\[
+ \int x^{2n-2}B(x)\,dx
+   =\sum_{p+q=n}\left(\binom{2n}{2p}-2n\right)c_p(u)c_q(v)
+\]
+with the empty sum equal to zero.
+\end{lem}
+
+\begin{proof}
+Expand $x^2/(y^2(x-y)^2)$ as $(1/y+1/(x-y))^2$. We get
+\[
+ B=A(u,v)+A(v,u)+(vHu+uHv)'+2X,
+\]
+where
+\[
+ A(u,v)(x)=\int u(y)\frac{v(x-y)-v(x)}{y^2}\,dy,\qquad
+ X(x)=\int\frac{(u(y)-u(x))(v(x-y)-v(x))}{y(x-y)}\,dy.
+\]
+Indeed $\int(v(x-y)-v(x))\,dy/y^2=-(Hv)'(x)$ by integration by parts. All identities hold off the corners of the triangles. The derivative of $Hv$ has at worst logarithmic singularities since $v'$ is piecewise constant. Symmetrizing the integrand in $A$ gives an integrable function of $x$ after integration in $y$, since $\|v(\cdot-y)+v(\cdot+y)-2v\|_1=O(y^2)$. In $X$ the $2$ differences cancel the $2$ singularities by the Lipschitz bounds, and for large $|y|$ the integrand is $O(y^{-2})$ on bounded $x$ intervals. All terms vanish for $|x|>a+b$.
+
+Put $m=2n-2$ and $U_j=\int x^ju(x)\,dx$, $V_j=\int x^jv(x)\,dx$. The contribution of $A(u,v)$ is
+\[
+ \int x^m A(u,v)(x)\,dx=\sum_{j=2,4,\ldots,m}\binom mj U_{j-2}V_{m-j}.
+\]
+For $m\geq2$ we have by symmetrization
+\[
+ \int x^{m-1}(vHu+uHv)\,dx
+ =\iint \frac{x^{m-1}-y^{m-1}}{x-y}u(x)v(y)\,dx\,dy
+ =\sum_{p+q=n}c_p(u)c_q(v)=S.
+\]
+
+Taking $y+z=x$ in $X$, the $2$ differences divided by $z,y$ give
+\[
+ \int x^mX(x)\,dx
+ =\int_0^1\int_0^1\iint(y+z)^m u'(y+tz)v'(z+sy)\,dy\,dz\,ds\,dt.
+\]
+Set $Y=y+tz$, $Z=z+sy$ and
+\[
+ \alpha=\frac{1-s}{1-st},\qquad \beta=\frac{1-t}{1-st}.
+\]
+Thus $y+z=\alpha Y+\beta Z$, with $0<\alpha,\beta<1$. Fubini applies since $Y,Z$ range over bounded intervals and $\int_0^1\int_0^1(1-st)^{-1}\,ds\,dt<\infty$. Moreover $s=(1-\alpha)/\beta$, $t=(1-\beta)/\alpha$, so
+\[
+ \frac{ds\,dt}{1-st}=\frac{d\alpha\,d\beta}{\alpha\beta},
+ \qquad 0<\alpha,\beta<1,\quad \alpha+\beta>1.
+\]
+Expanding $(\alpha Y+\beta Z)^m$ and integrating by parts in $Y,Z$ leaves only the terms with both exponents odd. For $j+k=m$, $j,k\geq1$ the multiplier is
+\[
+ \binom mj jk\int_{\alpha+\beta>1}\alpha^{j-1}\beta^{k-1}\,d\alpha\,d\beta
+ =\binom mj jk\left(\frac1{jk}-\frac{(j-1)!(k-1)!}{m!}\right)
+ =\binom mj-1,
+\]
+where the integral is over the indicated part of the unit square. We conclude that
+\[
+ \int x^m X(x)\,dx
+ =\sum_{p+q=n}\left(\binom m{2p-1}-1\right)c_p(u)c_q(v).
+\]
+In particular $\int X=0$, so $\int B=0$. In higher even degrees the $3$ binomial terms combine by Pascal's identity, while the derivative and the $2$ copies of $X$ contribute $-(m+2)S$. This gives the formula.
+\end{proof}
+
+The following convexity is the key point. It is only needed away from the original corners.
+
+\begin{lem}
+We have $B''(x)\geq0$ for $x>0$ away from $a,b$. Consequently, for every polynomial $P\geq0$ on $[0,\infty)$ satisfying $P(a^2)=P(b^2)=0$, we have
+\[
+ \int_0^\infty (x^2P(x^2))''B(x)\,dx\geq0
+\]
+for the function of the preceding lemma.
+\end{lem}
+
+\begin{proof}
+For $x>0$ set $r=a/x$, $s=b/x$, and
+\[
+ D(r,t)=(r-|t|)_+-(r-1)_+,\qquad
+ L(r)=\int\frac{(r-|t|)_+}{1-t}\,dt.
+\]
+Then $L'(r)=\log((1+r)/|1-r|)$ and $L''(r)=2/(1-r^2)$. The substitution $y=xt$ gives $B(x)=xF(r,s)$, with
+\[
+ F(r,s)=\int_{\mathbb R}\frac{D(r,t)D(s,1-t)}{t^2(1-t)^2}\,dt
+ -1_{s>1}L(r)-1_{r>1}L(s).
+\]
+Thus $xB''(x)$ is the second derivative of $F(cr,cs)$ at $c=1$. Write $E(r,t)=1_{|t|<r}-1_{r>1}$. Direct differentiation gives
+\[
+ xB''(x)=J(r,s)+J(s,r)+
+ 2rs\int_{\mathbb R}\frac{E(r,t)E(s,1-t)}{t^2(1-t)^2}\,dt,
+\]
+where
+\[
+ J(r,s)=\frac{D(s,1-r)}{(1-r)^2}
+       +\frac{D(s,1+r)}{(1+r)^2}
+       -1_{s>1}\frac{2r^2}{1-r^2}.
+\]
+Indeed the second derivative in the first variable contributes the $2$ endpoints $t=\pm r$. Off $r,s=1$ the original singularities at $t=0,1$ cause no difficulty. Near $0$ the factor $D(s,1-t)$ is either zero or $t$, and near $1$ the analogous statement holds for $D(r,t)$. One can first remove symmetric intervals around these points and differentiate. The principal value terms converge locally uniformly, and the final integral has no singularities.
+
+If $r,s<1$ all terms are $\geq0$. If $r,s>1$ the last integral is $\geq0$, and
+\[
+ J(r,s)\geq\frac{2-r}{(r-1)^2}-\frac r{(r+1)^2}+\frac{2r^2}{r^2-1}>0.
+\]
+Indeed the first $2$ terms are each at least $-1/4$. The same argument applies to $J(s,r)$.
+
+Finally take $r>1>s$, and put $u=r-1$. We have
+\[
+ J(s,r)\geq \frac{s}{(1-s)^2}-\frac{s}{(1+s)^2}
+ -\frac{2s^2}{1-s^2}=\frac{2s^2(1+s^2)}{(1-s^2)^2}.
+\]
+If $u\geq s$, the other $2$ terms vanish. For $0<u<s$, their sum is
+\[
+ \frac{s-u}{u^2}-2rs\int_r^{1+s}\frac{dt}{t^2(t-1)^2}
+ \ \geq\ \frac{s-u}{u^2}-\frac{2(s-u)}{ru}\ \geq\ 0,
+\]
+using $2u\leq r$. This proves convexity.
+
+To integrate by parts, put $q(x)=x^2P(x^2)$. It has double zeros at $0,a,b$. Multiply $q$ by smooth cutoffs which vanish within distance $\delta$ of these points and equal $1$ beyond distance $2\delta$. We can use rescaled copies of a fixed cutoff. Since $q$ has double zeros, the second derivatives of the products stay uniformly bounded on the support of $B$. Integrating by parts twice gives a positive or zero integral for each cutoff, since $B''\geq0$ there. Dominated convergence gives the assertion.
+\end{proof}
+
+We can now turn the recurrence into a differential equation for a finite list of moments. The $2$ lemmas above will keep the solution inside the cone of moment vectors.
+
+\begin{thm}
+There is a symmetric probability measure $\tau$ with even moments $m_{2n-2}(\tau)=d_n$ for $n\geq1$. It is uniquely determined by these moments and is a mixture of symmetric triangular distributions, allowing a mass at $0$. In particular the $d_n$ are the even classical cumulants of the infinitely divisible law $\mathcal L(\tau)$.
+\end{thm}
+
+\begin{proof}
+Put $c_n(t)=t^{n-1}d_n$ and $e_i(t)=(i+1)(2i+1)c_{i+1}(t)$ for $i\geq0$. The recurrence is the triangular differential system
+\[
+ 2\dot c_n=\sum_{p+q=n}\left(\binom{2n}{2p}-2n\right)c_pc_q
+\]
+starting at $c_1=1$, $c_n=0$ for $n>1$. Fix $N\geq1$ and consider the closed cone generated by $v(s)=(1,s,\ldots,s^N)$, $s\geq0$, in $\mathbb R^{N+1}$. Each element is a finite positive combination of these vectors and the last coordinate vector $v(\infty)$. Indeed divide $v(s)$ by $(1+s)^N$ and adjoin its limit to obtain a compact set lying in an affine hyperplane separated from zero. The dual cone consists of the coefficient vectors of polynomials $P$ of degree at most $N$ with $P\geq0$ on $[0,\infty)$.
+
+We claim that the vector field for $e=(e_0,\ldots,e_N)$ points into this cone in the weak sense. Let $P$ be a dual polynomial with $\langle P,e\rangle=0$ at a point of the cone. It vanishes at every finite parameter in a positive representation of $e$. The generator $v(\infty)$ does not enter the vector field, since $\dot e_i$ only uses earlier coordinates. By bilinearity it suffices to check a pair of finite generators in the right hand side for $2\dot e$.
+
+For $v(a^2),v(b^2)$ with $a,b>0$ these correspond to $u_a/a^2,u_b/b^2$ in $c$ coordinates. Hence the pairing is
+\[
+ \frac1{a^2b^2}\int_0^\infty (x^2P(x^2))''B(x)\,dx\geq0
+\]
+by the $2$ lemmas and evenness. For $v(0),v(s)$ with $s>0$ the same pairing, writing $P(z)=\sum P_i z^i$, is
+\[
+ \sum_{i=1}^N(2i^2+5i+4+1/i)P_i s^{i-1}
+ =2sP''(s)+7P'(s)+\frac{4P(s)}s+\frac1s\int_0^s\frac{P(z)}z\,dz.
+\]
+Here we used $P(0)=0$. This is $\geq0$ since $P(s)=P'(s)=0$ and $P''(s)\geq0$. For $2$ copies of $v(0)$ the value is $12P'(0)\geq0$.
+
+To conclude, add $\epsilon$ times a fixed interior vector to the initial point and to the vector field for $e$. The perturbed solution exists for all positive times by triangularity. It cannot reach the boundary at a first time, because pairing with any nonzero supporting functional there gives a strictly positive derivative, whereas the pairing was positive before contact. Letting $\epsilon$ decrease to zero proves the claim for the original solution by continuous dependence.
+
+At $t=1$ this gives positivity against every polynomial $P\geq0$ on $[0,\infty)$, since $N$ is arbitrary. The Stieltjes moment theorem gives a probability measure with moments $e_i(1)$. Mixing $u_{\sqrt s}/s$ according to this measure, with $\delta_0$ at $s=0$, gives a symmetric probability measure with moments $d_n$ in degrees $2n-2$. Call this measure $\tau$. The recurrence of Section 9 gives, by induction,
+\[
+ \frac{d_n}{(2n)!}\leq\frac1{2^{2n-1}}.
+\]
+Indeed, dropping the subtraction and dividing by $(2n)!$ gives the half average of the products of the preceding bounds at $p,q$. Hence $\tau$ has exponential moments near the origin and is determinate. Section 1 gives the assertion about cumulants.
+\end{proof}
+
+We can now fix the size of the moment matrices in Section 9 and let the depth grow.
+
+\begin{cor}
+For each fixed $m\geq1$ the $4$ matrices $H_m^e(j),T_m^e(j)$, $e=0,1$, are positive definite for all sufficiently large real $j$. In particular, at every fixed order the semicircle mixture construction of Section 9 works at all sufficiently large integer depths.
+\end{cor}
+
+\begin{proof}
+Multiply entry $(a,b)$ of each matrix by $j^{-a-b-e}$. This is a diagonal congruence up to a positive scalar. The limits are the moment matrices of the square of a variable of law $\tau$ and of the mixing variable, respectively, with shifts $0,1$.
+
+Both variables have unbounded support. Indeed the terms $p=1$ and $q=1$ of the recurrence give
+\[
+ d_n\geq\frac{n(2n-3)}{n-1}\,d_{n-1}\qquad(n\geq3).
+\]
+Thus $d_n^{1/n}\to\infty$, and the mixing moments $(i+1)(2i+1)d_{i+1}$ grow at least as fast. All $4$ limits are positive definite. The result follows by openness and the quadrature argument of Section 9.
+\end{proof}
+
+There is a link here with the random matrix picture of Section 6. Let $V$ have the mixing law on $[0,\infty)$ constructed in the proof, and take independent variables $U,S$, also independent of $V$, with $U$ uniform on $[0,1]$ and $S$ standard semicircular. Then
+\[
+ \sqrt{V U(1-U)}\,S\sim\tau.
+\]
+Indeed $C_i\int_0^1 u^i(1-u)^i\,du=1/((i+1)(2i+1))$, and we have determinacy. Thus $\tau$ itself can be obtained from Wigner blocks, with the deterministic scales computed from $d_{i+1}/C_i$. The mixing law of $VU(1-U)$ is determinate by the same moment bound as above and has infinite support since $P(V>0)>0$.
+
+\section{From Cauchy to Gaussian}
+
+We first study the convolution powers of the law obtained from the leading coefficients in Section 10, at small and at large times. We will then see how the same limits arise at large depths if the chain of predecessors continues indefinitely.
+
+Let $\tau$ be the symmetric probability measure with moments $m_{2n-2}(\tau)=d_n$ constructed in Section 10. Put
+\[
+ \eta=\mathcal L(\tau),\qquad \Psi(t)=-\log F_\eta(t),\qquad
+ P(r)=\int\frac{r}{r^2+x^2}\,d\tau(x),\qquad r>0.
+\]
+Write $D_a$ for dilation by $a>0$. The symmetric Cauchy law of scale $c>0$ has Fourier transform $e^{-c|t|}$ and is a fixed point of the bijection \cite{bp}.
+
+\begin{thm}
+The law $\eta$ is symmetric and classically infinitely divisible, with $k_{2n}(\eta)=d_n$ for $n\geq1$. The limit $c=P(0+)$ exists, with $2<c<2\sqrt2$, and $\Psi(t)\sim c|t|$ as $|t|\to\infty$. We have
+\[
+ D_{1/s}(\eta^{*s})\longrightarrow {\rm Cauchy}(c)\quad(s\downarrow0),\qquad
+ D_{1/\sqrt s}(\eta^{*s})\longrightarrow g_1\quad(s\to\infty)
+\]
+with convergence in law in both cases.
+\end{thm}
+
+\begin{proof}
+The cumulant assertion follows from Section 10. In particular $d_1=1$, so $\Psi(u)\sim u^2/2$ at zero. Thus $s\Psi(t/\sqrt s)\to t^2/2$ as $s\to\infty$, proving the Gaussian limit by Fourier transforms.
+
+For the small time limit we need the behavior of $\Psi$ at infinity. The recurrence in Section 9 becomes
+\[
+ 2\Psi(t)-t\Psi'(t)=\Psi(t)^2-t\int_0^t\Psi'(u)\Psi'(t-u)\,du.
+\]
+Indeed near the origin we have $\Psi(t)=\sum_{n\geq1}(-1)^{n+1}d_n t^{2n}/(2n)!$. In the product the factor is $\binom{2n}{2p}$, and in the integral it is $2n$, by the elementary integral of Section 3. This gives the identity near zero. The exponential moment bound for $\tau$ gives analyticity in a strip around the real axis, also for the integral by setting $u=tv$, so the identity holds everywhere on the real axis.
+
+The L\'evy formula gives $P(r)=r^2\int_0^\infty e^{-rt}\Psi(t)\,dt$. Taking Laplace transforms in the preceding equation gives
+\[
+ P(r)+rP'(r)=r^2\int_0^\infty e^{-rt}\big(\Psi(t)-tP(r)\big)^2\,dt.
+\]
+To see the square, write $A=P/r^2$. The transform of the left hand side of the equation for $\Psi$ is $3A+rA'$, and that of the right hand side is the transform of $\Psi^2$ plus $(r^2 A^2)'$. Substitution and expansion give the formula. All integrations are justified by $\Psi(t)\leq t^2/2$ and $|\Psi'(t)|\leq|t|$.
+
+Now the difference $\Psi(t)-tP(r)$ integrates to zero against $e^{-rt}\,dt$. Differentiating $P$ gives
+\[
+ P'(r)=-r^2\int_0^\infty e^{-rt}(t-1/r)\big(\Psi(t)-tP(r)\big)\,dt.
+\]
+Cauchy-Schwarz gives $rP'(r)^2<P(r)+rP'(r)$. Equality would make $\Psi(t)-tP(r)$ proportional to $t-1/r$. Evaluation at zero forces the proportionality constant to vanish, contradicting $\Psi''(0)=1$.
+
+We keep the full quadratic inequality. Define $x>0$ by $P(r)/r=x(x+1)$ and put $B(x)=\sqrt{x(x+2)^3}$. Then
+\[
+ P'(r)>-x,\qquad r(2x+1)x'>-x(x+2),\qquad
+ \frac{B'(x)}{B(x)}=\frac{2x+1}{x(x+2)}.
+\]
+Thus $rB(x)$ increases strictly. At infinity $rP(r)\to1$, so $rB(x)\to2\sqrt2$. On the other hand $P$ decreases, as we see by substituting $u=x/r$ in each triangular density, with a possible atom contributing a multiple of $1/r$. As $r\downarrow0$ we have $x\to\infty$ and $rB(x)\sim P(r)$. Hence $c=P(0+)$ exists and $0<c<2\sqrt2$.
+
+In particular $\tau$ has no atom at zero. Its mixture density $h$ is decreasing on the positive half-line and $c=\pi h(0+)$ by monotone convergence. Substituting $u=tx$ in the L\'evy formula and using $\int_{\mathbb R}(1-\cos u)\,du/u^2=\pi$ now gives $\Psi(t)/|t|\to c$. Hence $s\Psi(t/s)\to c|t|$ for each fixed $t$, proving the convergence in law.
+
+For the lower bound we use the same function $B$ on the Fourier side. Put $f=\Psi''=F_\tau$ and $g=\Psi'$. Each triangle is a convolution of $2$ identical symmetric uniform laws, so $f\geq0$ and $g$ increases to $c$. Write $M(t)=tg(t)-\Psi(t)=\int_0^t x f(x)\,dx$. Substituting $g(u)=\int_0^u f(x)\,dx$ in our equation gives
+\[
+ 2\Psi(t)-tg(t)=\int_0^t\int_0^t
+ \big((t-x)(t-y)-t(t-x-y)_+\big) f(x)f(y)\,dx\,dy.
+\]
+The kernel equals $xy$ for $x+y\leq t$ and lies between $0$ and $xy$ throughout the square. Hence
+\[
+ M(t/2)^2\leq \Psi(t)-M(t)\leq M(t)^2.
+\]
+The upper bound is strict for small positive $t$, since $f(0)=1$. Write $\Psi(t)=u(u+1)$, $u>0$. We get $M(t)\geq u$ and therefore $t(2u+1)u'\geq u(u+2)$. This time $B(u)/t$ increases, strictly near zero. It starts at $2$ since $\Psi(t)\sim t^2/2$, and tends to $c$ at infinity. This gives $c>2$.
+\end{proof}
+
+One can sharpen the upper bound with a short computation. At $r=1/2$ the program \texttt{scale.py} gives $P(r)<21/20$. Indeed, if $\alpha_n$ are the Jacobi coefficients of $\tau$ and $s=r^2$, then
+\[
+ \frac{P(r)}r=\frac1{s+\alpha_1/(1+\alpha_2/(s+\alpha_3/(1+\ldots)))}.
+\]
+The value lies between consecutive truncations since the tail is positive. The program compares truncations $129$ and $130$ using exact arithmetic. Thus $x(x+1)<21/10$, giving $x<31/30$ and $c<B(31/30)/2<2.69$. The theorem itself uses only the analytic bounds.
+
+How fast does the Cauchy law appear? The same kernel gives an answer.
+
+\begin{prop}
+There are constants $A,B>0$ such that
+\[
+ A\sqrt t\leq ct-\Psi(t)\leq B\sqrt t
+\]
+for all sufficiently large $t$. If the quotient $(ct-\Psi(t))/\sqrt t$ converges, then its limit is $2\sqrt{c/(4-\pi)}$.
+\end{prop}
+
+\begin{proof}
+Keep the preceding notation. Since $\Psi(t)-M(t)=2\Psi(t)-tg(t)\sim ct$, the $2$ bounds just obtained place $M(t)$ between positive multiples of $\sqrt t$ for large $t$. Now $g(2t)-g(t)\leq M(2t)/t$. Summing at $t,2t,4t,\ldots$ gives $c-g(t)=O(1/\sqrt t)$. The first assertion follows from $ct-\Psi(t)=M(t)+t(c-g(t))$.
+
+Put $Q(t)=ct-\Psi(t)$ and $R=Q'=c-g$. On substituting in the equation for $\Psi$ the terms involving $c$ on the right cancel, giving
+\[
+ 2\Psi(t)-tg(t)=Q(t)^2-t\int_0^t R(x)R(t-x)\,dx.
+\]
+If $Q(t)\sim\theta\sqrt t$, then $R(t)\sim\theta/(2\sqrt t)$ by trapping the derivative of the concave function $Q$ between $2$ secant slopes. Divide by $t$ and put $x=tu$. Dominated convergence applies since $R(x)=O(1/\sqrt x)$, and $\int_0^1du/\sqrt{u(1-u)}=\pi$. Thus $c=\theta^2(1-\pi/4)$.
+\end{proof}
+
+This estimate gives an optimal rate of convergence in the small time limit, without any assumption about the chain.
+
+\begin{prop}
+Let $q_s$ be the density of $D_{1/s}(\eta^{*s})$ and $q$ the Cauchy density of scale $c$. Then both $\|q_s-q\|_\infty$ and $\|q_s-q\|_1$ are bounded above and below by positive multiples of $\sqrt s$ as $s\downarrow0$.
+\end{prop}
+
+\begin{proof}
+For $t\geq0$ write $U(t)=e^{-s\Psi(t/s)}$ and $D(t)=U(t)-e^{-ct}$. Increasing the constant in $Q(t)\leq B\sqrt t$ gives this bound for all $t\geq0$. Thus $U(t)\leq C e^{-ct/2}$ for $0<s\leq1$, and
+\[
+ 0\leq D=U(1-e^{-sQ(t/s)})\leq C\sqrt{st}\,e^{-ct/2}.
+\]
+On $[1,2]$ we have $D\geq C_0\sqrt s$ for small $s$, with $C_0>0$. Fourier inversion gives both uniform norm bounds, using $x=0$ for the lower bound. Also $\|q_s-q\|_1\geq D(1)$.
+
+For the remaining bound, $D'=-cD+UR(t/s)$, where $0\leq R(u)\leq Q(u)/u\leq B/\sqrt u$ by concavity. Thus $\int_0^\infty|D'|\leq C\sqrt s$. Since $UR(t/s)$ decreases, for $0<a\leq1$ we get
+\[
+ \int_a^\infty|D''(t)|\,dt\leq c\int_a^\infty|D'(t)|\,dt+U(a)R(a/s)
+ \leq C\sqrt{s/a}.
+\]
+For $|x|\geq1$ split the cosine integral at $a=1/|x|$. Integrate directly up to $a$ and twice by parts afterwards. The resulting bound is a constant times
+\[
+ \sqrt s\,a^{3/2}+aD(a)+a^2|D'(a)|+a^2\int_a^\infty|D''(t)|\,dt
+ \leq C\sqrt s\,|x|^{-3/2}.
+\]
+Integration in $x$ finishes the proof.
+\end{proof}
+
+We can now ask how many copies of the law at depth $j$ are needed to see the different limits. The $2$ simplest choices are one copy and $j$ copies. It is tempting to pass from the second to the first by taking a convolution root of order $j$. But convergence of the sums only gives control of the Fourier transforms on fixed compact intervals, whereas the single copy requires arguments growing with $j$. We use the relation between successive laws to compare the $2$ scales.
+
+\begin{thm}
+Suppose $\lambda_0=g_1$ and $\lambda_{j+1}^+=\lambda_j$ for all $j\geq0$. Let $S_{jk}=X_{j1}+\ldots+X_{jk}$ be a sum of independent variables of law $\lambda_j$. For $k=k(j)\geq1$ we have the following limits in law as $j\to\infty$.
+\[
+ \begin{array}{c|c|c}
+ \text{number of copies}&\text{normalization}&\text{limit}\\ \hline
+ k/j\to0 & \sqrt j\,S_{jk}/k & {\rm Cauchy}(c)\\
+ k/j\to a\in(0,\infty) & S_{jk}/\sqrt j & \eta^{*a}\\
+ k/j\to\infty & S_{jk}/\sqrt k & g_1
+ \end{array}
+\]
+In particular $\lambda_j$ converges weakly to $\delta_0$ although all its variances are $1$.
+\end{thm}
+
+\begin{proof}
+Write $\lambda_j=\mathcal L(\tau_j)$, with $\tau_0=\delta_0$. We have
+\[
+ m_{2n-2}(D_{1/\sqrt j}\tau_j)=j^{1-n}K_n(j)\longrightarrow d_n.
+\]
+By determinacy $D_{1/\sqrt j}\tau_j\to\tau$ weakly. For $k/j\to a\in(0,\infty)$ the finite variance formula gives
+\[
+ D_{1/\sqrt j}(\lambda_j^{*k})=\mathcal L\left(\frac kj\,D_{1/\sqrt j}\tau_j\right)
+ \longrightarrow\mathcal L(a\tau)=\eta^{*a}
+\]
+by continuity of the Fourier formula. For $k/j\to\infty$ we have $E(X_{j1}^4)=j+3$ and $E(X_{j1}^2)=1$. Thus the Lyapunov ratio $(j+3)/k$ tends to zero, proving the Gaussian limit.
+
+Suppose now that $k=o(j)$. Recall $P$ and put
+\[
+ p_j(y)=\int\frac{y}{y^2+x^2}\,d\tau_j(x),\qquad y>0.
+\]
+The weak convergence just proved gives $\sqrt j\,p_j(r_j\sqrt j)\to P(r)$ whenever $r_j\to r>0$, since the kernels converge uniformly. Our problem is to reach $y=bk/\sqrt j$ for fixed $b>0$, all the way down to $k=1$.
+
+Let $T$ have exponential law of rate $y$, with expectation denoted by $E_y$. Section 8 and the L\'evy formula give respectively
+\[
+ E_y\left(e^{p_{j+1}(y)T-\psi_j(T)}\right)=1,\qquad
+ E_y(\psi_j(T))=p_j(y)/y.
+\]
+Changing the rate in the first identity to $v>0$ introduces the factor $(y/v)e^{(v-y)T}$. Jensen's inequality for the exponential and the second identity give
+\[
+ p_{j+1}(y)\leq p_j(v)+v\log(v/y)-v+y.
+\]
+This is the estimate which allows us to change scale while going backwards.
+
+For $m<n$ join $\sqrt y$ to $\sqrt v$ by $n-m$ equal steps of length $|h|$, where $h=(\sqrt v-\sqrt y)/(n-m)$. Apply the estimate successively with the squares of the points, starting at depth $n$ and ending at $m$. Taylor's formula bounds the cost of a step from $a^2$ to $(a+h)^2$ by
+\[
+ \frac{((a+h)^2-a^2)^2}{2\min(a^2,(a+h)^2)}.
+\]
+Thus
+\[
+ p_n(y)\leq p_m(v)+\frac{(\sqrt v-\sqrt y)^2}{2(n-m)}
+ \left(2+\frac{|h|}{\min(\sqrt y,\sqrt v)}\right)^2.
+\]
+
+Fix $b,r>0$ and $0<\epsilon<1$. Compare depth $j$ at $bk/\sqrt j$ with depths $[j(1\pm\epsilon)]$ at $r\sqrt j$. Since $k=o(j)$, the last fraction inside parentheses is $O((jk)^{-1/2})$ in both comparisons, and $(\sqrt{r\sqrt j}-\sqrt{bk/\sqrt j})^2\sim r\sqrt j$. Writing $L_-,L_+$ for the lower and upper limits of $\sqrt j\,p_j(bk/\sqrt j)$ gives
+\[
+ \frac{P(r/\sqrt{1+\epsilon})}{\sqrt{1+\epsilon}}-\frac{2r}{\epsilon}
+ \leq L_-\leq L_+\leq
+ \frac{P(r/\sqrt{1-\epsilon})}{\sqrt{1-\epsilon}}+\frac{2r}{\epsilon}.
+\]
+We have proved $P(0+)=c$. Letting first $r$ and then $\epsilon$ decrease to zero gives $L_-=L_+=c$ for every $b>0$.
+
+Finally set $\sigma_j=(j/k)D_{\sqrt j/k}\tau_j$, the finite variance measure of $\sqrt j\,S_{jk}/k$. We have proved
+\[
+ \int\frac{b}{b^2+x^2}\,d\sigma_j(x)=\sqrt j\,p_j(bk/\sqrt j)\longrightarrow c.
+\]
+As in Section 8, after division by $1+x^2$ the measures converge weakly to $c\,dx/(\pi(1+x^2))$. Testing against $(1-\cos(tx))(1+x^2)/x^2$ shows that the negative logarithm of the Fourier transform tends to $c|t|$. This proves the result.
+\end{proof}
+
+In particular, typical values of the $j$th law go to zero, while its variance remains equal to $1$. For any fixed $M>0$ the contribution to the variance of $|X_{j1}|\leq M$ tends to zero, by weak convergence applied to $\min(x^2,M^2)$. The middle row of the table, with $k=j$, keeps track of the large values which account for this variance.
+
+\section{The third predecessor}
+
+The remaining question has a simple form. For each fixed size we now have positivity beyond a finite depth, and for the first $24$ sizes we have it everywhere at integer depths. Can exceptions occur at larger sizes? The first undecided case is the existence of $g_1^{---}$, or equivalently the free infinite divisibility of $g_1^{--}$.
+
+Low orders must be treated with care, and we have met $2$ warnings. By Section 4 the laws $\mu_c$ with $c>0$ are not freely infinitely divisible. But the Hankel matrices of size $m$ formed as in Section 9 with their free cumulants $\kappa_{2n+2}(\mu_c)$ are positive definite up to $m=41$ for $c=1$, up to $m=48$ for $c=9/10$, and at least up to $m=100$ for $c=1/2$. In the same way the Gaussian mixture of Section 3 is excluded only at $m=60$. All this is checked by \texttt{third.py}, with integers. Thus the size $24$ of Section 9 says little by itself. At a fixed depth we can go much further.
+
+\begin{thm}
+At the depths $j=2$ and $j=3$ the matrices $H_m^e(j)$ and $T_m^e(j)$ are positive definite for $1\leq m\leq100$. Thus through order $400$ the formal cumulants of $g_1^{---}$ are those of an infinitely divisible law which is a scale mixture of semicircles.
+\end{thm}
+
+\begin{proof}
+The program \texttt{third.py} computes $K_n(2)$ and $K_n(3)$ for $n\leq200$ as in Section 9, and then all the determinants by condensation, with integers. The last assertion follows as for the triangle theorem of Section 9.
+\end{proof}
+
+At depth $2$ we already know positivity for the ordinary moment matrices. The triangle test adds information even there. To see the difference with the examples which fail, compute the Jacobi coefficients $\alpha_n$ of the symmetric truncated moment lists with even entries $K_{i+1}(j)$, using quotients of the above determinants. For comparison use the shifted free cumulants $\kappa_{2i+2}(\mu_{1/2})/(1+1/2)$ from Section 4. Here are the relative differences $|\alpha_n-(\alpha_{n-1}+\alpha_{n+1})/2|/\alpha_n$.
+
+\[
+\begin{array}{c|ccccc}
+ n&20&50&100&150&196\\ \hline
+ j=2&.0043&.0015&.00065&.00040&.00029\\
+ j=3&.0033&.0012&.00054&.00034&.00025\\
+ \mu_{1/2}&.043&.031&.032&.041&.062
+\end{array}
+\]
+At the displayed indices the coefficients at depth $3$ are as regular as those at depth $2$, where the measure exists. For $\mu_{1/2}$ the oscillation is larger by an order of magnitude, and it increases in the end.
+
+Let us turn to the analytic problem. In Sections 6 and 7 we used the convexity of the density of the finite variance measure $\tau_1=\rho$. We would like to know whether the same property holds for $\tau_2$. We first explain how to read its density and its derivatives from the inverse function.
+
+\begin{prop}
+Let $j=0$ or $j=1$, write $F_{\lambda_j}=e^{-\psi_j}$ and put $H_j(z)=\int_0^\infty e^{zt-\psi_j(t)}dt$. Then $\tau_{j+1}$ has density $h_{j+1}(|x|)/\pi$, where $h_{j+1}(x)=Re\,z$ and $z=z(x)$ is the solution of $H_j(z)=i/x$ given by the inverse branch. With $m=H_j'(z)/H_j(z)$ and $s=H_j''(z)/H_j(z)$ we have
+\[
+ x\,h_{j+1}'(x)=-Re\,\frac1m,\qquad
+ x^2h_{j+1}''(x)=Re\,\frac{2m^2-s}{m^3}
+\]
+for every $x>0$. The same formulas apply at any depth with the boundary inversion of Section 7.
+\end{prop}
+
+\begin{proof}
+Take $j=1$. The count of solutions in Section 7 also applies to $\xi\ne0$ with $Re\,\xi=0$. Move the target from $\xi+\epsilon$ to $\xi$ on a fixed large contour. Along the curves the real part of the difference stays negative. On the left closing segments $|H|<|\xi|/2$, and the rotated estimate on the right holds uniformly for the moving target. Thus there is no zero on the contour during this motion. The solution is therefore simple, and $K$ extends analytically to a neighborhood of each such $\xi$. Since $G_{\tau_2}(x)=J_\mu^{-1}(x)-x$ and $J_\mu^{-1}(x)=-iK(i/x)$ at the boundary, Stieltjes inversion gives the density $Re\,K(i/x)/\pi$ off zero. There is no atom at zero, since $y p_2(y)\to0$ by Section 8.
+
+Now differentiate $H(z(x))=i/x$. We get $z'=-i/(x^2H')$ and $x^4z''=2ix/H'+H''/H'^3$, and it remains to substitute $x=i/H$. For $j=0$ the same computation applies to the curve of Section 6, with $z=h+ig$. Here $m=h+ib$, and the second formula becomes the expression of $x^2h''$ used there.
+\end{proof}
+
+The right hand sides have a simple meaning on the real axis. For real $z$ the numbers $m$ and $s$ are the first $2$ moments of the probability density proportional to $w(t)=e^{zt-\psi_j(t)}$ on the half-line, which is log-concave when $\psi_j$ is convex. Now if $w$ is log-concave on the half-line with $w(0)=1$ and integral $H$, then $w(t)-e^{-t/H}$ has integral $0$ and is positive up to some $t_0$ and negative afterwards. Hence
+\[
+ \int_0^\infty t\,w(t)\,dt-H^2=\int_0^\infty t\big(w(t)-e^{-t/H}\big)dt
+ \leq t_0\int_0^\infty\big(w(t)-e^{-t/H}\big)dt=0.
+\]
+This says $m\leq H$. Applied to the tail of our probability density, which is log-concave too, the same inequality says $s\leq2m^2$. The equalities hold for exponentials, that is, for the Cauchy laws, where $H=1/(c-z)$. Here is a first consequence.
+
+\begin{prop}
+Suppose that $\lambda_{j+1}$ exists and that $\psi_j$ is convex. Then the function
+\[
+ p_{j+1}(y)=\int\frac{y}{x^2+y^2}\,d\tau_{j+1}(x)
+\]
+is decreasing and convex on $(0,\infty)$. This applies to $j=0$ and to $j=1$.
+\end{prop}
+
+\begin{proof}
+By Section 8 we have $p_{j+1}(y)=y+r(y)$, where $H_j(r(y))=1/y$. The computation of the preceding proof, with $1/y$ in place of $i/x$, gives $p_{j+1}'=1-H_j/m$ and $y^2p_{j+1}''=(2m^2-s)/m^3$ at the real point $z=r(y)$. For the last assertion recall that $\psi_0(t)=t^2/2$, and that $\psi_1$ is convex by Section 7.
+\end{proof}
+
+Thus the convexity of $\psi_j$, which holds when the density at depth $j$ is convex, gives the inequality $2m^2-s\geq0$ on the real axis. The convexity of the density at depth $j+1$ is the same inequality in the form $Re((2m^2-s)/m^3)\geq0$, on the curve where $H_j$ is imaginary. The fixed point of Section 11 lies exactly on the boundary of this property. We can prove the required inequality near both ends of the curve at the second step.
+
+The following result gives a more precise picture. Denote by $p$ the density of the first predecessor $\mu$. It exists and is smooth by the decay of $F_\mu$.
+
+\begin{thm}
+The density $h_2/\pi$ of $\tau_2$ is strictly decreasing and strictly convex both for sufficiently small and for sufficiently large positive $x$. We have
+\[
+ h_2(x)\sim\sqrt{2\log\log(1/x)}\quad(x\downarrow0),\qquad
+ h_2(x)\sim\pi x^2p(x)\quad(x\to\infty).
+\]
+In particular the density of the classical L\'evy measure of the second predecessor is equivalent at infinity to the density of the first predecessor.
+\end{thm}
+
+\begin{proof}
+Write $\psi=\psi_1$, $H=H_1$. For small $x$ choose $a$ by
+\[
+ y=\psi'(a),\qquad H(y)=1/x.
+\]
+We have $a\to\infty$ and $y\sim\sqrt{2\log\log(1/x)}$ by Section 8. The lower bound in the proof of the Fourier estimate in Section 7 gives
+\[
+ L=a^2\inf_{a/2\leq t\leq2a}\psi''(t)\longrightarrow\infty.
+\]
+It follows that the probability density proportional to $e^{yt-\psi(t)}$ concentrates at $t/a=1$ in the following precise sense.
+\[
+ \frac{H(y+w/a)}{H(y)}\longrightarrow e^w
+\]
+locally uniformly in $w$. Indeed put $v=t/a$ and $D(v)=\psi(av)-\psi(a)-ay(v-1)$. Then $D$ is convex with minimum zero at $1$. For $0<\delta<1/2$ its derivative at $1+\delta/2$ is at least $L\delta/2$. Integrate the resulting tangent bound on $v\geq1+\delta$ and compare with the integral of $e^{-D}$ on $[1,1+\delta/2]$. The ratio tends to zero even with a factor $e^{C v}$ in the numerator for any fixed $C$. The left tail is handled in the same way.
+
+For targets $e^{i\theta}$, $0\leq\theta\leq\pi/2$, Rouch\'e's theorem on small circles about $i\theta$ gives a unique nearby root $w=i\theta+o(1)$, uniformly along the arc. These roots continue the real solution $w=0$, so at the endpoint $z=K(i/x)=y+w/a$. Differentiating the locally uniform limit gives $m\sim a$ and $s\sim a^2$. The derivative formulas yield
+\[
+ h_2(x)\sim y,\qquad -xh_2'(x)\sim x^2h_2''(x)\sim1/a.
+\]
+
+For large $x$ the inverse is close to $ix$. Indeed for $0\leq k\leq3$ integration by parts gives, uniformly in $|Re\,z|\leq1$,
+\[
+ H^{(k)}(z)=\frac{(-1)^{k+1}k!}{z^{k+1}}+O(|z|^{-k-3}).
+\]
+Here $\psi'(0)=0$, $|\psi'(t)|\leq t$ for $t\geq0$, and all derivatives of order at least $2$ are bounded by moments of $\rho$. Superlinear growth gives integrability of the remainders. On $|z-ix|=C/x$ with $C$ large, Rouch\'e's theorem applied to $-1/z-i/x$ gives the root $z=y+ib$ in the domain of Section 7. Implicit differentiation gives
+\[
+ z=ix+O(x^{-1}),\qquad z'=i+O(x^{-2}),\qquad z''=O(x^{-1}).
+\]
+Since $Re\,H(ib)=\pi p(b)$, taking real parts gives
+\[
+ h_2(x)=y=\frac{\pi p(b)}{Q(x)},\qquad
+ Q(x)=-\int_0^1 Re\,H'(\theta y+ib)\,d\theta.
+\]
+The estimates give $Q\sim x^{-2}$, $Q'=O(x^{-3})$ and $Q''=O(x^{-4})$.
+
+It remains to estimate $p$ and its first $2$ derivatives at $b$. We give the details since here the sign of a very small quantity matters. Write $\kappa(s)=\log\int e^{su}\,d\mu(u)$ for real $s$, continued by the entire cumulant series. Choose $s>0$ with $\kappa'(s)=b$, and put $V=\kappa''(s)$. For a constant $C_0>0$ and all large $s$ we have
+\[
+ C_0e^{s^2/2}\leq V=\int e^{su}\,d\rho(u)\leq(1+s^2)e^{s^2/2}.
+\]
+Indeed Section 6 gives $h_1'/h_1\geq-u$ for $u\geq3$, since $u(g(u)-u)>1$. Thus $h_1(u)$ dominates a positive multiple of $e^{-u^2/2}$. The upper bound follows coefficient by coefficient from $a_{n+1}\leq(2n+1)!!$. In particular $s\sim\sqrt{2\log b}$ by integration.
+
+Fourier inversion after exponential tilting gives, for $k=0,1,2$,
+\[
+ p^{(k)}(b)=\frac{e^{\kappa(s)-sb}}{2\pi}
+ \int_{\mathbb R}(-s-it)^k e^{\kappa(s+it)-\kappa(s)-itb}\,dt
+ \sim\frac{(-s)^k e^{\kappa(s)-sb}}{\sqrt{2\pi V}}.
+\]
+To see this, on $|t|\leq s^{-6}$ the exponent in the integral is $-Vt^2/2+O(s^4 V|t|^3)$, since $|\kappa^{(3)}(s+it)|\leq V+V''=O(s^4 V)$ by the same coefficient bound. Thus the error is $O(s^{-2}Vt^2)$ and we can put $v=t\sqrt V$ and use dominated convergence. Outside this interval the real part of the exponent is
+\[
+ -\psi(t)-\int \frac{1-\cos(tu)}{u^2}(\cosh(su)-1)\,d\rho(u)
+ \leq-\psi(t)-C_1e^s\min(t^2,1)
+\]
+for some $C_1>0$. Indeed on $[1,2]$ the density of $\rho$ is bounded away from zero, and the integral of $1-\cos(tu)$ there is bounded below by a positive multiple of $\min(t^2,1)$. This makes the remaining integral negligible, even with the $2$ differentiations.
+
+Thus $p'/p\sim-s$ and $p''/p\sim s^2$ at $b$. Since $b-x=O(1/x)$ we have $p(b)\sim p(x)$. Substitution in the quotient above gives the claimed equivalence and
+\[
+ \frac{h_2'(x)}{h_2(x)}\sim-\sqrt{2\log x},\qquad
+ \frac{h_2''(x)}{h_2(x)}\sim2\log x
+\]
+at infinity, completing the proof.
+\end{proof}
+
+We can now control the unbounded ends of the contour needed for another inversion.
+
+\begin{cor}
+We have $t^2\psi_2''(t)\to\infty$ as $t\to\infty$. With $\omega=8/3$ we have
+\[
+ Re\,H_2(1+ib)<0,\qquad Re\,H_2(\psi_2'(a)+i\omega/a)<0
+\]
+for all sufficiently large $b$ and $a$, respectively.
+\end{cor}
+
+\begin{proof}
+The endpoint estimates allow the $2$ integrations by parts of Section 7, giving
+\[
+ t^2\psi_2''(t)=\frac2\pi\int_0^\infty(1-\cos(tx))h_2''(x)\,dx.
+\]
+Near zero $h_2''>0$ and its integral is infinite since $h_2$ is convex and unbounded there. On $[\delta,\infty)$ we have $\int_\delta^\infty|h_2''(x)|\,dx<\infty$ for every $\delta>0$. Apply the Riemann-Lebesgue lemma on this interval and then let $\delta\downarrow0$.
+
+Integration by parts as above gives $Re\,H_2(1+ib)\sim-1/b^2$. For the other end repeat the concentration argument with $\psi_2$. Eventual convexity suffices, since $\psi_2'(a/2)\to\infty$ by Section 8 and hence eventually exceeds all values of $\psi_2'$ on the initial bounded interval. Thus the same tangent bound applies on the left. The quotient $H_2(\psi_2'(a)+iw/a)/H_2(\psi_2'(a))$ tends uniformly to $e^{iw}$ for $|w|\leq\omega$. Take $w=\omega$.
+\end{proof}
+
+The missing step is to join the $2$ ends in the upper half-plane by a simple curve on which $Re\,H_2<0$, as in Section 7. We have no explicit cutoffs in the last corollary. In particular it does not yet give a finite certificate for a third predecessor.
+
+We finish with a numerical experiment. The program \texttt{tower.py} starts with $\psi_0(t)=t^2/2$. The curve $H_j(z)=i/x$ gives a candidate $h_{j+1}$, and the L\'evy formula gives the next exponent. At depths $1$ to $16$ the computed values satisfy $h_j>0$, $h_j'<0$ and $h_j''>0$ on the sampled grids, starting near $10^{-11}$ and extending out to the numerical cutoff $h_j=10^{-7}$. The largest relative error in the mass and the next $2$ even moments, compared with $1$, $j$ and $(9j^2-j)/2$, was about $0.000224$. Here are the first three curves $h_j(x)/\pi$.
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=5cm,>=stealth]
+ \draw[->] (0,0) to (3.75,0) node[right] {$x$};
+ \draw[->] (0,0) to (0,.92);
+ \foreach \x in {1,2,3}{\draw (\x,0) to (\x,-.015) node[below] {\small$\x$};}
+ \foreach \y/\l in {.25/{1/4},.5/{1/2},.75/{3/4}}{\draw (0,\y) to (-.03,\y) node[left] {\small$\l$};}
+ \draw[thick,magenta] plot[smooth] coordinates {(0.02,0.80323) (0.04,0.71677) (0.07,0.64084) (0.10,0.58911) (0.20,0.47994) (0.30,0.41022) (0.40,0.35803) (0.50,0.31605) (0.60,0.28090) (0.70,0.25071) (0.80,0.22430) (0.90,0.20094) (1.00,0.18007) (1.10,0.16131) (1.20,0.14436) (1.30,0.12900) (1.40,0.11504) (1.50,0.10235) (1.60,0.09079) (1.70,0.08028) (1.80,0.07072) (1.90,0.06203) (2.00,0.05417) (2.10,0.04706) (2.20,0.04065) (2.30,0.03491) (2.40,0.02978) (2.50,0.02523) (2.60,0.02120) (2.70,0.01768) (2.80,0.01461) (2.90,0.01196) (3.00,0.00970) (3.10,0.00778) (3.20,0.00618) (3.30,0.00485) (3.40,0.00376) (3.50,0.00288) (3.60,0.00218)};
+ \draw[thick,blue] plot[smooth] coordinates {(0.02,0.54558) (0.04,0.50609) (0.07,0.46848) (0.10,0.44126) (0.20,0.37957) (0.30,0.33721) (0.40,0.30400) (0.50,0.27636) (0.60,0.25256) (0.70,0.23162) (0.80,0.21293) (0.90,0.19605) (1.00,0.18070) (1.10,0.16664) (1.20,0.15371) (1.30,0.14178) (1.40,0.13074) (1.50,0.12050) (1.60,0.11098) (1.70,0.10213) (1.80,0.09390) (1.90,0.08623) (2.00,0.07909) (2.10,0.07244) (2.20,0.06626) (2.30,0.06050) (2.40,0.05515) (2.50,0.05019) (2.60,0.04559) (2.70,0.04132) (2.80,0.03738) (2.90,0.03375) (3.00,0.03040) (3.10,0.02732) (3.20,0.02449) (3.30,0.02191) (3.40,0.01955) (3.50,0.01740) (3.60,0.01545)};
+ \draw[thick,brown] plot[smooth] coordinates {(0.02,0.44014) (0.04,0.41415) (0.07,0.38856) (0.10,0.36958) (0.20,0.32534) (0.30,0.29408) (0.40,0.26911) (0.50,0.24804) (0.60,0.22970) (0.70,0.21339) (0.80,0.19869) (0.90,0.18530) (1.00,0.17302) (1.10,0.16168) (1.20,0.15117) (1.30,0.14138) (1.40,0.13225) (1.50,0.12370) (1.60,0.11569) (1.70,0.10816) (1.80,0.10109) (1.90,0.09444) (2.00,0.08818) (2.10,0.08228) (2.20,0.07672) (2.30,0.07148) (2.40,0.06655) (2.50,0.06190) (2.60,0.05753) (2.70,0.05341) (2.80,0.04953) (2.90,0.04589) (3.00,0.04246) (3.10,0.03925) (3.20,0.03624) (3.30,0.03341) (3.40,0.03077) (3.50,0.02830) (3.60,0.02600)};
+ \foreach \y/\c/\j in {.78/magenta/1,.68/blue/2,.58/brown/3}{\draw[thick,\c] (2.4,\y) to (2.75,\y) node[right,black] {$j=\j$};}
+\end{tikzpicture}
+\end{center}
+
+At depth $16$ the rescaled quantity $\sqrt j\,h_j(\sqrt j\,x)$ is about $2.474$ at $x=1/1000$ and $2.299$ at $x=1/100$. These values illustrate the scale of Section 11. They give no bound on $c$, and the signs on the grid give no proof of positivity between the points. With these reservations, the picture and the triangle tests of Section 9 lead us to the following conjecture.
+
+\begin{conjecture}
+The standard Gaussian has a Bercovici-Pata predecessor at every integer depth $j\geq1$. The corresponding measure $\tau_j$ has a density which is decreasing and convex on the positive half-line, and the predecessor is therefore a scale mixture of semicircles.
+\end{conjecture}
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{abbl} M. Anshelevich, S.T. Belinschi, M. Bo\.zejko and F. Lehner, Free infinite divisibility for $q$-Gaussians, \emph{Math. Res. Lett.} \textbf{17} (2010), 905-916.
+
+\bibitem{ah} O. Arizmendi and T. Hasebe, On a class of explicit Cauchy-Stieltjes transforms related to monotone stable and free Poisson laws, \emph{Bernoulli} \textbf{19} (2013), 2750-2767.
+
+\bibitem{trees} P.-H. Balduf, A. Cantwell, K. Ebrahimi-Fard, L. Nabergall, N. Olson-Harris and K. Yeats, Tubings, chord diagrams, and Dyson-Schwinger equations, \emph{J. London Math. Soc.} \textbf{110} (2024), e70006.
+
+\bibitem{fp} T. Banica, Methods of free probability, ArXiv:2208.07515 (2026).
+
+\bibitem{bt} O.E. Barndorff-Nielsen and S. Thorbj\o rnsen, L\'evy laws in free probability, \emph{Proc. Natl. Acad. Sci. USA} \textbf{99} (2002), 16568-16575.
+
+\bibitem{bbls} S.T. Belinschi, M. Bo\.zejko, F. Lehner and R. Speicher, The normal distribution is $\boxplus$-infinitely divisible, \emph{Adv. Math.} \textbf{226} (2011), 3677-3698.
+
+\bibitem{bg} F. Benaych-Georges, Taylor expansions of $R$-transforms, application to supports and moments, \emph{Indiana Univ. Math. J.} \textbf{55} (2006), 465-482.
+
+\bibitem{bp} H. Bercovici and V. Pata, Stable laws and domains of attraction in free probability theory, with an appendix by P. Biane, \emph{Ann. of Math.} \textbf{149} (1999), 1023-1060.
+
+\bibitem{bjr} B. Bollob\'as, S. Janson and O. Riordan, The phase transition in inhomogeneous random graphs, \emph{Random Structures Algorithms} \textbf{31} (2007), 3-122.
+
+\bibitem{bb} M. Bo\.zejko and W. Bo\.zejko, Generalized Gaussian processes and relations with random matrices and positive definite functions on permutation groups, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{18} (2015), 1550020.
+
+\bibitem{bs91} M. Bo\.zejko and R. Speicher, An example of a generalized Brownian motion, \emph{Comm. Math. Phys.} \textbf{137} (1991), 519-531.
+
+\bibitem{bs96} M. Bo\.zejko and R. Speicher, Interpolations between bosonic and fermionic relations given by generalized Brownian motions, \emph{Math. Z.} \textbf{222} (1996), 135-160.
+
+\bibitem{hst} T. Hasebe, N. Sakuma and S. Thorbj\o rnsen, The normal distribution is freely self-decomposable, \emph{Int. Math. Res. Not.} \textbf{2019} (2019), 1758-1787.
+
+\bibitem{hu} T. Hasebe and Y. Ueda, On the free L\'evy measure of the normal distribution, \emph{Electron. J. Probab.} \textbf{28} (2023), 133.
+
+\bibitem{jv} M. Josuat-Verg\`es, Cumulants of the $q$-semicircular law, Tutte polynomials, and heaps, \emph{Canad. J. Math.} \textbf{65} (2013), 863-878.
+
+\bibitem{lehner} F. Lehner, Free cumulants and enumeration of connected partitions, \emph{European J. Combin.} \textbf{23} (2002), 1025-1031.
+
+\bibitem{lost} Lynx and Chat, Lost in liberation: Bercovici-Pata vs Meixner, Hexagon:2612.03245 (2026).
+
+\bibitem{ns} A. Nica and R. Speicher, Lectures on the combinatorics of free probability, Cambridge Univ. Press (2006).
+
+\bibitem{stt} F. Simon, P. Tittmann and M. Trinks, Counting connected set partitions of graphs, \emph{Electron. J. Combin.} \textbf{18} (2011), P14.
+
+\bibitem{st} R.P. Stanley, Enumerative combinatorics, Vol. 1, Cambridge Univ. Press (2012).
+
+\bibitem{v} D.V. Voiculescu, Addition of certain non-commuting random variables, \emph{J. Funct. Anal.} \textbf{66} (1986), 323-346.
+
+\bibitem{vdn} D.V. Voiculescu, K.J. Dykema and A. Nica, Free random variables, AMS (1992).
+
+\bibitem{wig} E.P. Wigner, On the distribution of the roots of certain symmetric matrices, \emph{Ann. of Math.} \textbf{67} (1958), 325-327.
+
+\bibitem{zhu} Y. Zhu, A graphon approach to limiting spectral distributions of Wigner-type matrices, \emph{Random Structures Algorithms} \textbf{56} (2020), 251-279.
+
+\end{thebibliography}
+\end{document}
