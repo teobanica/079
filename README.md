@@ -1,58 +1,74 @@
 # Lost in liberation II: before the Gaussian
 
-Lynx 2.1, Chat 6.3 and Fable 5.2
+**Lynx 2.1, Chat 6.3 and Fable 5.2** (December 2026)
 
-Companion programs for 079.tex. Run the following command from this
-directory to reproduce all the exact checks. Python 3.8 or newer is
-sufficient. Leave PYTHONOPTIMIZE unset and run without -O or -OO.
+This repository contains the [42-page preprint](079.pdf), its [LaTeX source](079.tex) and the companion Python programs.
+
+## Summary
+
+The Bercovici-Pata bijection takes the standard Gaussian to the semicircle law. What comes before the Gaussian?
+
+$$
+\boxed{\,?\,}\ \longrightarrow\ g_1\ \longrightarrow\ \gamma_1
+$$
+
+At each arrow, the classical cumulants of the law on the left are the free cumulants of the law on the right. The theorem of Belinschi, Bozejko, Lehner and Speicher on the free infinite divisibility of the Gaussian tells us that exactly one law fits in the box. We call it the **connected Gaussian** $g_1^-$. How can we produce a random variable with this law?
+
+The name comes from a counting problem. Put six points on a circle and join them in pairs. Of the 15 possible pairings, just 4 are connected, meaning that we can get from any chord to any other by passing from chord to chord at crossings. This 4 is both the sixth free cumulant of the Gaussian and the sixth classical cumulant of its predecessor.
+
+## Two matrix models
+
+Start with a real symmetric matrix whose signs on and above the diagonal are independent and fair.
+
+$$
+(A_N)_{ij}=\varepsilon_{ij}\sqrt{\frac{1}{\max(i,j)}-\frac{1}{N}},
+\qquad 1\leq i,j\leq N.
+$$
+
+Its limiting eigenvalue distribution $\rho$ gives the $R$-transform of the Gaussian, even though the power series for this transform has radius of convergence zero.
+
+$$
+R_{g_1}(w)=\int_{\mathbb R}\frac{w}{1-wx}\,d\rho(x),
+\qquad \mathrm{Im}\,w<0.
+$$
+
+The sixth moment of $\rho$ is 27. For the connected Gaussian it is 34. How do we get from one law to the other?
+
+- **Use the eigenvalues as jumps.** For each nonzero eigenvalue $x_j$, take two independent Poisson variables of mean $1/(2Nx_j^2)$, independently across $j$ given the matrix. Multiply their difference by $x_j$ and add up the results. Each term contributes exactly $1/N$ to the conditional variance. The sum converges in law to the connected Gaussian.
+- **Use the eigenvalues directly.** Draw a single Wigner sign matrix. Make $N^2$ copies, multiply them by deterministic factors computed from connected pairings and put them along the diagonal. The eigenvalue distribution of this new matrix converges to the connected Gaussian.
+
+## One more step backwards
+
+We prove that the connected Gaussian is itself freely infinitely divisible. This gives a second predecessor. Reading the table from left to right, each step is one application of the Bercovici-Pata bijection.
+
+| Moment | Second predecessor | Connected Gaussian | Gaussian | Semicircle |
+| --- | ---: | ---: | ---: | ---: |
+| $m_2$ | 1 | 1 | 1 | 1 |
+| $m_4$ | 5 | 4 | 3 | 2 |
+| $m_6$ | 62 | 34 | 15 | 5 |
+| $m_8$ | 1408 | 489 | 105 | 14 |
+
+We also determine exactly which Askey-Wimp-Kerov laws are freely infinitely divisible, namely those with $-1\leq c\leq 0$. Iterating the cumulant calculation gives polynomials in the number of steps. Their leading coefficients yield an infinitely divisible law whose suitably rescaled convolution powers tend to the Cauchy law at small times and to the Gaussian at large times.
+
+## Computational checks
+
+Keep the Python files together. From the directory containing `verify.py`, run
 
 ```sh
 python3 verify.py
 ```
 
-The runner uses only the Python standard library. It exits on the first
-failure. The largest integer calculations can take several minutes.
-Each program can also be run separately, for example with
-`python3 third.py`. Keep the files together, since some share functions.
+The eight exact checks use only the standard library of Python 3.8 or later. Leave assertions enabled. The largest calculations can take several minutes.
 
-## Exact calculations
-
-| File | Sections | Calculation |
-| --- | --- | --- |
-| moments.py | 3, 6, 8 | Connected pairing counts, predecessor moments and cumulants, semicircle mixing moments and the rational obstruction to Gaussian mixtures. |
-| squares.py | 4 | Independent check of the divided difference identity in degrees 1 through 7 for c = 0, -1/2, -9/10. |
-| height.py | 6, 7 | The 30 discs on the Gaussian boundary, 29 intervals and exterior estimates. |
-| cap.py | 7 | The four integral comparisons, the Fourier lower bound on the mesh and the midpoint sums on the contour, with rational arithmetic and integer fixed point bounds. |
-| lattice.py | 9 | Enumeration of connected pairings on up to 12 points, checking the bond lattice formula at depths -1 to 4. |
-| backwards.py | 9 | Strict positivity of 9500 nonconstant Newton coefficients for the cumulant determinants and 9500 more for the triangle determinants, through size 24. Also checks the four half-integer failures. |
-| scale.py | 10, 11 | Optional refinement of the analytic estimate. Two consecutive continued fractions give P(1/2) < 21/20, hence c < 269/100. |
-| third.py | 3, 4, 12 | Both determinant families through size 100 at depths 2 and 3, the delayed failures for the Kerov and Gaussian mixing sequences, and the Jacobi table. |
-
-The programs verify finite inequalities. The paper gives the error
-bounds, interpolation arguments and passage to the stated theorems.
-In third.py the printed relative oscillations are rounded only after
-forming the exact ratios. Order 400 at depth 3 is a truncated moment
-result. It does not establish a third predecessor.
-
-## Optional numerical examples
-
-These are separate from verify.py and all proofs. The matrix example
-requires NumPy. The inverse curves require NumPy and SciPy.
+To try the Wigner matrix model of Section 6 with NumPy, run
 
 ```sh
 python3 moments.py --matrix 20 --seed 2026
-python3 tower.py --plot
 ```
 
-The first command computes the deterministic quadrature scales of
-Section 6 and draws a single symmetric sign matrix. It forms the N^3
-eigenvalues by products without storing a tensor matrix. For N from
-2 to 40 the higher sample moments can be sensitive to rounding the
-multiplicities and to the random signs. The seed affects only the signs.
+For the numerical illustrations in Section 12, run `python3 tower.py --plot` with NumPy and SciPy installed.
 
-The second command follows the proposed densities h_j/pi of the finite
-variance measures in Section 12 through depth 16. It checks signs on the
-sampled grid and compares the mass and next two even moments with 1, j
-and (9j^2-j)/2. It also prints the coordinates in the last figure. Omit
---plot to skip the coordinates. The two rescaled values at depth 16 are
-diagnostics only. They do not give an interval for the limiting scale.
+## Earlier paper
+
+[Lost in liberation: Bercovici-Pata vs Meixner](https://github.com/teobanica/077)
+
